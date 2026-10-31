@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="active_disconnected">Aktywne odłączenie</string>
+    <string name="app_name">Battery Asst</string>
+    <string name="bbh">numer wersji</string>
+    <string name="bzqj">Standardowy interwał</string>
+    <string name="cancel">Anuluj</string>
+    <string name="cdcs">Test ładowania</string>
+    <string name="cdcsjg">Wyniki testu systemu ładowania</string>
+    <string name="cddy">Napięcie ładowania</string>
+    <string name="cdz">Ładowanie baterii</string>
+    <string name="cjwt">Najczęściej zadawane pytania</string>
+    <string name="connect">złączony</string>
+    <string name="connect_fail">Połączenie nieudane</string>
+    <string name="connect_success">połączenie powiodło się</string>
+    <string name="crank_volt">Napięcie początkowe</string>
+    <string name="cxjc">Sprawdź ponownie</string>
+    <string name="dczc">Bateria OK</string>
+    <string name="de_1">1. Zainstaluj czerwony koniec na dodatnim biegunie baterii</string>
+    <string name="de_2">2. Zainstaluj czarny koniec na ujemnym biegunie baterii</string>
+    <string name="de_3">3. Zapoznaj się z instrukcją, aby naprawić urządzenie</string>
+    <string name="device_language">Język</string>
+    <string name="device_manager">Zarządzanie urządzeniami</string>
+    <string name="disconnect">Rozłączyć się!</string>
+    <string name="dl">Bateria</string>
+    <string name="dlbj">Alarm baterii</string>
+    <string name="dlpd">Niskie napięcie</string>
+    <string name="dlrctz">Codzienne powiadomienie o stanie baterii</string>
+    <string name="dscddy">napięcie ładowania w stanie spoczynku</string>
+    <string name="dscs">test bezczynności</string>
+    <string name="dsdyw">Napięcie ładowania w stanie spoczynku :</string>
+    <string name="dyyc">nieprawidłowe napięcie</string>
+    <string name="dyzc">Normalne napięcie</string>
+    <string name="first_step">Pierwszy krok</string>
+    <string name="fz">minuty</string>
+    <string name="gpsNotifyMsg">Skanowanie bluetooth wymaga pozwolenia na lokalizację</string>
+    <string name="gscddyw">Napięcie ładowania w stanie szybkim wynosi :</string>
+    <string name="gzscs">Test wysokiej szybkości</string>
+    <string name="jcsj">Czas wykrywania</string>
+    <string name="jxs">Otrzymuj powiadomienia najwyżej raz na dziewięć godzin</string>
+    <string name="ksjc">Rozpocznij wykrywanie</string>
+    <string name="no_connect">nie połączony</string>
+    <string name="not_supported">Bluetooth nie jest obsługiwany</string>
+    <string name="notifyTitle">Wskazówka</string>
+    <string name="pickerview_cancel">Anuluj</string>
+    <string name="pickerview_day" />
+    <string name="pickerview_hours" />
+    <string name="pickerview_minutes" />
+    <string name="pickerview_month" />
+    <string name="pickerview_seconds" />
+    <string name="pickerview_submit">Pewnie</string>
+    <string name="pickerview_year" />
+    <string name="please_open_blue">Proszę włączyć Bluetooth</string>
+    <string name="qdcs">Rozpocznij test</string>
+    <string name="qddyjcjj">Wynik wykrywania napięcia rozruchowego~</string>
+    <string name="qdhce">Proszę rozpocząć i ponownie przetestować</string>
+    <string name="qdsj">Czas uruchomienia:</string>
+    <string name="qdyctz">Rozpocznij powiadomienie o wyjątku</string>
+    <string name="rjss">Opis oprogramowania</string>
+    <string name="rqxz">Wybór daty</string>
+    <string name="scond_step">Drugi krok</string>
+    <string name="setting">Ustawiać</string>
+    <string name="step_1">"Trzymaj pojazd na biegu jałowym
+Włącz reflektory"</string>
+    <string name="sx6">Otrzymuj powiadomienia najwyżej raz na 6 godzin</string>
+    <string name="system_default">Domyślny system</string>
+    <string name="test_desc">"Uruchom samochód, tester automatycznie zakończy test systemu rozruchowego i wyświetli wynik testu systemu rozruchowego.
+Zazwyczaj wartość napięcia rozruchowego jest niższa niż 9,6 V jest nieprawidłowa, wyższa niż 9,6 V jest normalna"</string>
+    <string name="test_desc2">"1) Napięcie ładowania: normalne ładowanie
+System pokazuje, że moc silnika jest normalna, nie wykryto żadnego problemu, 
+
+2) Napięcie ładowania: niskie
+Niewystarczające napięcie ładowania, sprawdź, czy pasek napędowy silnika ślizga się lub jest odłączony i sprawdź, czy połączenie linii między pozostałymi akumulatorami silnika jest normalne. Jeśli pasek napędowy i linia są prawidłowe podłączony, postępuj zgodnie z instrukcją Producent zaleca rozwiązywanie problemów z silnikiem, 
+
+3) Napięcie ładowania: wysokie
+Napięcie wyjściowe silnika jest zbyt wysokie.Ponieważ większość silników samochodowych korzysta z wbudowanych regulatorów, należy wymienić zespół silnika.(Niektóre staromodne samochody używają zewnętrznych regulatorów, należy je wymienić je bezpośrednio Regulator). Zwykle limit napięcia dla samochodowych regulatorów napięcia wynosi 14,7 ± 0,5 V, zbyt wysokie napięcie ładowania spowoduje przeładowanie akumulatora, skrócenie żywotności akumulatora i jego awarię, 
+
+4) Brak napięcia wyjściowego: Nie wykryto napięcia wyjściowego silnika, sprawdź, czy przewód łączący silnik i pasek silnika są normalne."</string>
+    <string name="unknown_device">unknown_device</string>
+    <string name="xhsj">Czas wyłączenia:</string>
+    <string name="xssj">Czas podróży:</string>
+    <string name="yjfk">Opinia</string>
+</resources>

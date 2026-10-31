@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.ifly.battery.view.ShadowLayout android:orientation="vertical" android:id="@id/dialog_view" android:layout_width="wrap_content" android:layout_height="wrap_content" app:hl_cornerRadius="@dimen/dp_6" app:hl_dx="0.0dip" app:hl_dy="2.0dip" app:hl_shadowBackColor="@color/white" app:hl_shadowColor="#33000000" app:hl_shadowLimit="@dimen/dp_5"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:layout_width="@dimen/dp_60" android:layout_height="@dimen/dp_60">
+        <com.ifly.battery.view.CircleView android:id="@id/ivAnim" android:layout_width="@dimen/dp_36" android:layout_height="@dimen/dp_36" android:layout_centerInParent="true" />
+    </RelativeLayout>
+</com.ifly.battery.view.ShadowLayout>

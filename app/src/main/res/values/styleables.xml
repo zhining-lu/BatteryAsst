@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 应用主题自定义属性 -->
+    <attr name="themeLineHeight" format="float" />
+
+    <!-- 由 APK 的 R$styleable 还原，顺序必须与原包一致 -->
+    <declare-styleable name="BMChart">
+        <attr name="abscissaCount" />
+        <attr name="chartScaleTextSize" />
+        <attr name="coordinateColor" />
+        <attr name="coordinateWidth" />
+        <attr name="lineWidth" />
+        <attr name="scaleTextColor" />
+        <attr name="yAxisCount" />
+    </declare-styleable>
+    <!-- 由 APK 的 R$styleable 还原，顺序必须与原包一致 -->
+    <declare-styleable name="DonutProgress">
+        <attr name="donut_background_color" />
+        <attr name="donut_circle_starting_degree" />
+        <attr name="donut_clockWise" />
+        <attr name="donut_finished_color" />
+        <attr name="donut_finished_stroke_width" />
+        <attr name="donut_inner_bottom_text" />
+        <attr name="donut_inner_bottom_text_color" />
+        <attr name="donut_inner_bottom_text_size" />
+        <attr name="donut_inner_drawable" />
+        <attr name="donut_max" />
+        <attr name="donut_prefix_text" />
+        <attr name="donut_progress" />
+        <attr name="donut_show_text" />
+        <attr name="donut_suffix_text" />
+        <attr name="donut_text" />
+        <attr name="donut_text_color" />
+        <attr name="donut_text_size" />
+        <attr name="donut_unfinished_color" />
+        <attr name="donut_unfinished_stroke_width" />
+    </declare-styleable>
+    <!-- 由 APK 的 R$styleable 还原，顺序必须与原包一致 -->
+    <declare-styleable name="ShadowLayout">
+        <attr name="hl_bottomShow" />
+        <attr name="hl_cornerRadius" />
+        <attr name="hl_dx" />
+        <attr name="hl_dy" />
+        <attr name="hl_leftShow" />
+        <attr name="hl_rightShow" />
+        <attr name="hl_shadowBackColor" />
+        <attr name="hl_shadowColor" />
+        <attr name="hl_shadowLimit" />
+        <attr name="hl_topShow" />
+    </declare-styleable>
+    <!-- 由 APK 的 R$styleable 还原，顺序必须与原包一致 -->
+    <declare-styleable name="StripeProgress">
+        <attr name="colorDivOffset0" />
+        <attr name="colorDivOffset1" />
+        <attr name="cornerRadius" />
+        <attr name="cursorNormalColor" />
+        <attr name="cursorSeriousColor" />
+        <attr name="cursorWarningColor" />
+        <attr name="cursorWidth" />
+        <attr name="progress" />
+        <attr name="progressBarHeight" />
+        <attr name="progressBgColorDown" />
+        <attr name="progressBgColorUp" />
+        <attr name="progressBorderNormalColor" />
+        <attr name="progressBorderSeriousColor" />
+        <attr name="progressBorderWarningColor" />
+        <attr name="progressBorderWidth" />
+        <attr name="progressNormalColor0" />
+        <attr name="progressNormalColor1" />
+        <attr name="progressNormalColor2" />
+        <attr name="progressNormalColor3" />
+        <attr name="progressSeriousColor0" />
+        <attr name="progressSeriousColor1" />
+        <attr name="progressSeriousColor2" />
+        <attr name="progressSeriousColor3" />
+        <attr name="progressWarningColor0" />
+        <attr name="progressWarningColor1" />
+        <attr name="progressWarningColor2" />
+        <attr name="progressWarningColor3" />
+        <attr name="showLevel" />
+        <attr name="showValue" />
+        <attr name="standardAreaColor" />
+        <attr name="standardAreaEnd" />
+        <attr name="standardAreaHeight" />
+        <attr name="standardAreaStart" />
+        <attr name="standardAreaText" />
+        <attr name="standardAreaTextSize" />
+        <attr name="textNormalColor" />
+        <attr name="textSeriousColor" />
+        <attr name="textSize" />
+        <attr name="textWarningColor" />
+        <attr name="unitStrFormat" />
+    </declare-styleable>
+</resources>

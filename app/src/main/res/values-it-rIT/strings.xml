@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="active_disconnected">Disconnessione attiva</string>
+    <string name="app_name">Battery Asst</string>
+    <string name="bbh">numero di versione</string>
+    <string name="bzqj">Intervallo standard</string>
+    <string name="cancel">Annulla</string>
+    <string name="cdcs">Test di ricarica</string>
+    <string name="cdcsjg">Risultati del test del sistema di ricarica</string>
+    <string name="cddy">Tensione di carica</string>
+    <string name="cdz">Batteria in carica</string>
+    <string name="cjwt">Domande frequenti</string>
+    <string name="connect">collegamento</string>
+    <string name="connect_fail">non connesso</string>
+    <string name="connect_success">collegamento</string>
+    <string name="crank_volt">Tensione di avviamento</string>
+    <string name="cxjc">Ricontrolla</string>
+    <string name="dczc">Batteria OK</string>
+    <string name="de_1">"1. Installa l'estremità rossa sul polo positivo della batteria"</string>
+    <string name="de_2">"2. Installa l'estremità nera sul polo negativo della batteria"</string>
+    <string name="de_3">3. Fare riferimento al manuale per riparare il dispositivo</string>
+    <string name="device_language">Lingua</string>
+    <string name="device_manager">Gestione dei dispositivi</string>
+    <string name="disconnect">Disconnetti!</string>
+    <string name="dl">Batteria</string>
+    <string name="dlbj">Allarme batteria</string>
+    <string name="dlpd">Bassa tensione</string>
+    <string name="dlrctz">Notifica giornaliera della batteria</string>
+    <string name="dscddy">tensione di carica a vuoto</string>
+    <string name="dscs">test di inattività</string>
+    <string name="dsdyw">Tensione di carica a vuoto :</string>
+    <string name="dyyc">tensione anomala</string>
+    <string name="dyzc">Tensione normale</string>
+    <string name="first_step">Primo passaggio</string>
+    <string name="fz">minuti</string>
+    <string name="gpsNotifyMsg">"La scansione Bluetooth richiede l'autorizzazione alla posizione"</string>
+    <string name="gscddyw">La tensione di carica ad alta velocità è :</string>
+    <string name="gzscs">Test ad alta velocità</string>
+    <string name="jcsj">Tempo di rilevamento</string>
+    <string name="jxs">Ricevi messaggi di notifica al massimo una volta ogni nove ore</string>
+    <string name="ksjc">Avvia rilevamento</string>
+    <string name="no_connect">non connesso</string>
+    <string name="not_supported">Il Bluetooth non è supportato</string>
+    <string name="notifyTitle">suggerimento</string>
+    <string name="pickerview_cancel">Annulla</string>
+    <string name="pickerview_day" />
+    <string name="pickerview_hours" />
+    <string name="pickerview_minutes" />
+    <string name="pickerview_month" />
+    <string name="pickerview_seconds" />
+    <string name="pickerview_submit">Sicuro</string>
+    <string name="pickerview_year" />
+    <string name="please_open_blue">Si prega di attivare il Bluetooth</string>
+    <string name="qdcs">Avvia test</string>
+    <string name="qddyjcjj">Risultato del rilevamento della tensione di avvio~</string>
+    <string name="qdhce">Inizia e prova di nuovo</string>
+    <string name="qdsj">Ora di avvio:</string>
+    <string name="qdyctz">Avvia notifica di eccezione</string>
+    <string name="rjss">Descrizione del software</string>
+    <string name="rqxz">Selezione data</string>
+    <string name="scond_step">Secondo passaggio</string>
+    <string name="setting">impostare</string>
+    <string name="step_1">"Tieni il veicolo al minimo
+Accendi i fari"</string>
+    <string name="sx6">Ricevi notifiche al massimo una volta ogni 6 ore</string>
+    <string name="system_default">Default del sistema</string>
+    <string name="test_desc">"Avvia l'auto, il tester completerà automaticamente il test del sistema di avviamento e visualizzerà il risultato del test del sistema di avviamento.
+Di solito, il valore della tensione di avviamento è inferiore a 9,6 V è anomalo, superiore a 9,6 V è normale"</string>
+    <string name="test_desc2">"1) Tensione di carica: carica normale
+Il sistema mostra che la potenza del motore è normale, nessun problema rilevato, 
+
+2) Tensione di carica: bassa
+Tensione di carica insufficiente, verificare se la cinghia di trasmissione del motore sta slittando o scollegata e se il collegamento della linea tra le batterie rimanenti del motore è normale.Se la cinghia di trasmissione e la linea sono in buone condizioni collegato, seguire le istruzioni Il produttore consiglia di risolvere i problemi del motore, 
+
+3) Tensione di carica: alta
+La tensione di uscita del motore è troppo alta. Poiché la maggior parte dei motori delle auto utilizza regolatori integrati, il gruppo motore deve essere sostituito. (Alcune auto vecchio stile utilizzano regolatori esterni, sostituire loro direttamente Regolatore). Il solito limite di tensione per i regolatori di tensione per autoveicoli è 14,7 +-0,5 V, una tensione di carica troppo alta sovraccarica la batteria, accorciando la durata della batteria e provocandone il guasto, 
+
+4) Nessuna uscita di tensione: non viene rilevata alcuna uscita di tensione del motore, verificare se la linea di collegamento del motore e la cinghia del motore sono normali"</string>
+    <string name="unknown_device">unknown_device</string>
+    <string name="xhsj">Ora di spegnimento:</string>
+    <string name="xssj">Tempo di viaggio:</string>
+    <string name="yjfk">Commenti</string>
+</resources>

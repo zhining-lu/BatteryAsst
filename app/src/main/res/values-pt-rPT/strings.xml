@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="abc_action_bar_home_description">Navegar para casa</string>
+    <string name="abc_action_bar_up_description">Navegar para cima</string>
+    <string name="abc_action_menu_overflow_description">Mais opções</string>
+    <string name="abc_action_mode_done">Concluído</string>
+    <string name="abc_activity_chooser_view_see_all">Ver tudo</string>
+    <string name="abc_activitychooserview_choose_application">Escolher uma aplicação</string>
+    <string name="abc_capital_off">DESATIVADO</string>
+    <string name="abc_capital_on">ATIVADO</string>
+    <string name="abc_menu_alt_shortcut_label">Alt +</string>
+    <string name="abc_menu_ctrl_shortcut_label">Ctrl +</string>
+    <string name="abc_menu_delete_shortcut_label">eliminar</string>
+    <string name="abc_menu_enter_shortcut_label">enter</string>
+    <string name="abc_menu_function_shortcut_label">Função +</string>
+    <string name="abc_menu_meta_shortcut_label">Meta +</string>
+    <string name="abc_menu_shift_shortcut_label">Shift +</string>
+    <string name="abc_menu_space_shortcut_label">espaço</string>
+    <string name="abc_menu_sym_shortcut_label">Sym +</string>
+    <string name="abc_prepend_shortcut_label">Menu +</string>
+    <string name="abc_search_hint">Pesquisar…</string>
+    <string name="abc_searchview_description_clear">Limpar consulta</string>
+    <string name="abc_searchview_description_query">Consulta de pesquisa</string>
+    <string name="abc_searchview_description_search">Pesquisar</string>
+    <string name="abc_searchview_description_submit">Enviar consulta</string>
+    <string name="abc_searchview_description_voice">Pesquisa por voz</string>
+    <string name="abc_shareactionprovider_share_with">Partilhar com</string>
+    <string name="abc_shareactionprovider_share_with_application">Partilhar com a aplicação %s</string>
+    <string name="abc_toolbar_collapse_description">Reduzir</string>
+    <string name="active_disconnected">Desconexão ativa</string>
+    <string name="app_name">Battery Asst</string>
+    <string name="bbh">numero di versione</string>
+    <string name="bzqj">Intervallo standard</string>
+    <string name="cancel">Cancelar</string>
+    <string name="cdcs">Test di ricarica</string>
+    <string name="cdcsjg">Resultados do teste do sistema de carregamento</string>
+    <string name="cddy">Tensione di carica</string>
+    <string name="cdz">Batteria in carica</string>
+    <string name="cjwt">Domande frequenti</string>
+    <string name="connect">conectando</string>
+    <string name="connect_fail">Falha na conexão</string>
+    <string name="connect_success">conexão bem-sucedida</string>
+    <string name="crank_volt">Tensão inicial</string>
+    <string name="cxjc">Ricontrolla</string>
+    <string name="dczc">Batteria OK</string>
+    <string name="de_1">1. Instale a extremidade vermelha no pólo positivo da bateria</string>
+    <string name="de_2">2. Instale a extremidade preta no pólo negativo da bateria</string>
+    <string name="de_3">3. Consulte o manual para corrigir o dispositivo</string>
+    <string name="device_language">Língua</string>
+    <string name="device_manager">Gerenciamento de dispositivo</string>
+    <string name="disconnect">desconectar!</string>
+    <string name="dl">Batteria</string>
+    <string name="dlbj">Allarme batteria</string>
+    <string name="dlpd">Bassa tensione</string>
+    <string name="dlrctz">Notifica giornaliera della batteria</string>
+    <string name="dscddy">tensione di carica a vuoto</string>
+    <string name="dscs">test di inattività</string>
+    <string name="dsdyw">Tensão de carga ociosa :</string>
+    <string name="dyyc">tensione anomala</string>
+    <string name="dyzc">Tensione normale</string>
+    <string name="first_step">Primo passaggio</string>
+    <string name="fz">minuti</string>
+    <string name="gpsNotifyMsg">A digitalização do bluetooth requer permissão de localização</string>
+    <string name="gscddyw">A tensão de carga do estado de alta velocidade é :</string>
+    <string name="gzscs">Test ad alta velocità</string>
+    <string name="jcsj">Tempo de Detecção</string>
+    <string name="jxs">Ricevi messaggi di notifica al massimo una volta ogni nove ore</string>
+    <string name="ksjc">Avvia rilevamento</string>
+    <string name="no_connect">não conectado</string>
+    <string name="not_supported">Bluetooth não é compatível</string>
+    <string name="notifyTitle">dica</string>
+    <string name="pickerview_cancel">Cancelar</string>
+    <string name="pickerview_day" />
+    <string name="pickerview_hours" />
+    <string name="pickerview_minutes" />
+    <string name="pickerview_month" />
+    <string name="pickerview_seconds" />
+    <string name="pickerview_submit">Certo</string>
+    <string name="pickerview_year" />
+    <string name="please_open_blue">Por favor, ligue o bluetooth</string>
+    <string name="qdcs">Avvia test</string>
+    <string name="qddyjcjj">Risultato del rilevamento della tensione di avvio~</string>
+    <string name="qdhce">Por favor, inicie e teste novamente</string>
+    <string name="qdsj">Ora di avvio:</string>
+    <string name="qdyctz">Avvia notifica di eccezione</string>
+    <string name="rjss">Descrizione del software</string>
+    <string name="rqxz">Selezione data</string>
+    <string name="scond_step">Secondo passaggio</string>
+    <string name="search_menu_title">Pesquisar</string>
+    <string name="setting">configurar</string>
+    <string name="status_bar_notification_info_overflow">999+</string>
+    <string name="step_1">"Mantenha o veículo em marcha lenta
+Acenda os faróis"</string>
+    <string name="sx6">Ricevi notifiche al massimo una volta ogni 6 ore</string>
+    <string name="system_default">Padrão do sistema</string>
+    <string name="test_desc">"Ligue o carro, o testador concluirá automaticamente o teste do sistema de partida e exibirá o resultado do teste do sistema de partida.
+Geralmente, o valor da tensão inicial é menor que 9,6 V é anormal, maior que 9,6 V é normal"</string>
+    <string name="test_desc2">"1) Tensão de carregamento: carregamento normal
+O sistema mostra que a saída do motor está normal, nenhum problema é detectado, 
+
+2) Tensão de carregamento: baixa
+Tensão de carregamento insuficiente, verifique se a correia de acionamento do motor está escorregando ou desconectada e verifique se a conexão da linha entre as baterias restantes do motor está normal. Se a correia de acionamento e a linha estão bem conectado, siga as O fabricante recomenda a solução de problemas do motor, 
+
+3) Tensão de carregamento: alta
+A tensão de saída do motor é muito alta. Como a maioria dos motores dos carros usa reguladores integrados, o conjunto do motor precisa ser substituído. (Alguns carros antigos usam reguladores externos, substitua diretamente Regulador). O limite de tensão usual para reguladores de tensão automotivos é de 14,7 +-0,5V, uma tensão de carga muito alta sobrecarregará a bateria, encurtando a vida útil da bateria e fazendo com que ela falhe, 
+
+4) Sem saída de tensão: nenhuma saída de tensão do motor é detectada, verifique se a linha de conexão do motor e a correia do motor estão normais"</string>
+    <string name="unknown_device">unknown_device</string>
+    <string name="xhsj">Ora di spegnimento:</string>
+    <string name="xssj">Tempo di viaggio:</string>
+    <string name="yjfk">Ricevi feedback</string>
+</resources>

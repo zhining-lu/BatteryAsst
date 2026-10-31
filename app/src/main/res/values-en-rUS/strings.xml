@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="active_disconnected">Active disconnect</string>
+    <string name="app_name">Battery Asst</string>
+    <string name="bbh">version number</string>
+    <string name="bzqj">Standard interval</string>
+    <string name="cancel">Cancel</string>
+    <string name="cdcs">charging test</string>
+    <string name="cdcsjg">Charging System Test Results</string>
+    <string name="cddy">Charging voltage</string>
+    <string name="cdz">battery charging</string>
+    <string name="cjwt">common problem</string>
+    <string name="connect">connecting</string>
+    <string name="connect_fail">Connection failed</string>
+    <string name="connect_success">connection succeeded</string>
+    <string name="crank_volt">Starting voltage</string>
+    <string name="cxjc">recheck</string>
+    <string name="dczc">Voltage normal</string>
+    <string name="de_1">1. Install the red end on the positive pole of the battery</string>
+    <string name="de_2">2. Install the black end on the negative pole of the battery</string>
+    <string name="de_3">3. Refer to the manual to fix the device</string>
+    <string name="device_language">Language</string>
+    <string name="device_manager">device management</string>
+    <string name="disconnect">Disconnect!</string>
+    <string name="dl">Electricity</string>
+    <string name="dlbj">Battery alarm</string>
+    <string name="dlpd">low voltage</string>
+    <string name="dlrctz">Battery daily notification</string>
+    <string name="dscddy">Idle Charge Voltage</string>
+    <string name="dscs">idle test</string>
+    <string name="dsdyw">The charging voltage in idling state is :</string>
+    <string name="dyyc">Abnormal voltage</string>
+    <string name="dyzc">Voltage normal</string>
+    <string name="first_step">first step</string>
+    <string name="fz">minute</string>
+    <string name="gpsNotifyMsg">Scanning bluetooth requires location permission</string>
+    <string name="gscddyw">The high-speed state charging voltage is :</string>
+    <string name="gzscs">high speed test</string>
+    <string name="jcsj">Detection time:</string>
+    <string name="jxs">Receive notification messages at most once every nine hours</string>
+    <string name="ksjc">start detection</string>
+    <string name="no_connect">not connected</string>
+    <string name="not_supported">Bluetooth is not supported</string>
+    <string name="notifyTitle">hint</string>
+    <string name="pickerview_cancel">Cancel</string>
+    <string name="pickerview_day" />
+    <string name="pickerview_hours" />
+    <string name="pickerview_minutes" />
+    <string name="pickerview_month" />
+    <string name="pickerview_seconds" />
+    <string name="pickerview_submit">Confirm</string>
+    <string name="pickerview_year" />
+    <string name="please_open_blue">Please turn on Bluetooth</string>
+    <string name="qdcs">start test</string>
+    <string name="qddyjcjj">Startup voltage detection result~</string>
+    <string name="qdhce">Please start the vehicle and test again</string>
+    <string name="qdsj">Start Time:</string>
+    <string name="qdyctz">Start exception notification</string>
+    <string name="rjss">software description</string>
+    <string name="rqxz">Date selection</string>
+    <string name="scond_step">second step</string>
+    <string name="setting">set up</string>
+    <string name="step_1">"Please keep the vehicle idling  nPlease turn on the headlights"</string>
+    <string name="sx6">Receive notification messages at most once every 6 hours</string>
+    <string name="system_default">System default</string>
+    <string name="test_desc">"Start the car, the tester will automatically complete the starting system test and display the starting system test result.
+Usually, the starting voltage value is lower than 9.6V is abnormal, higher than 9.6V is normal"</string>
+    <string name="test_desc2">"1) Charging voltage: normal charging
+The system shows that the output of the engine is normal, no problem is detected, 
+
+2) Charging voltage: low
+Insufficient charging voltage, please check whether the engine drive belt is slipping or disconnected, and check whether the line connection between the remaining batteries of the engine is normal. If the drive belt and line are well connected, please follow the The manufacturer recommends troubleshooting the engine, 
+
+3) Charging voltage: high
+The output voltage of the engine is too high. Since most car engines use built-in regulators, the engine assembly needs to be replaced. (Some old-fashioned cars use external regulators, please replace them directly Regulator). The usual voltage limit for automotive voltage regulators is 14.7 +-0.5V, a charging voltage that is too high will overcharge the battery, shortening the battery's lifespan and causing it to fail, 
+
+4) No voltage output: No engine voltage output is detected, please check whether the engine connection line and engine belt are normal.。"</string>
+    <string name="unknown_device">unknown_device</string>
+    <string name="xhsj">flameout time:</string>
+    <string name="xssj">travel time:</string>
+    <string name="yjfk">Feedback</string>
+</resources>

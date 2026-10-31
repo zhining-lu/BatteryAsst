@@ -1,0 +1,51 @@
+package com.ifly.battery.bean;
+
+/* loaded from: classes.dex */
+public class Constants {
+    public static final int BATTERY_POWER_TEST_RESULT = 20004;
+    public static final int BLE_CAN_UPGRADE = 20018;
+    public static final int BLE_STATE = 20001;
+    public static final int BLOCKS_PER_CONNECTION = 4;
+    public static final int CHANGE_CURRENT_BATTERY = 20010;
+    public static final int CHARGE_TEST_NONE = 302;
+    public static final int CHARGE_TEST_STEP = 20003;
+    public static final String CHECK_MAC = "http://api.quicklynks.com:8080/v1/deviceInterface?";
+    public static final int CONNECT_ANOTHER_BATTERY = 20009;
+    public static final int DISMISS_WAIT_DIALOG = 20015;
+    public static final int DO_COMPATIBILITY = 20021;
+    public static final int FILE_BUFFER_SIZE = 262144;
+    public static final int FIRST_CHARGE_TEST_REPLY = 301;
+    public static final int GATT_WRITE_TIMEOUT = 400;
+    public static final int GET_HISTORY_VOLT_FAIL = 20019;
+    public static final int HAL_FLASH_WORD_SIZE = 4;
+    public static final String LATEST_LOGS_PATH = "/latest_bm2_logs.txt";
+    public static final int MODIFY_BATTERY_NAME = 20022;
+    public static final int NEAR_DEVICE_VIEW_DISMISS = 20011;
+    public static final int NEAR_SCAN = 20008;
+    public static final int OAD_BLOCK_SIZE = 16;
+    public static final int OAD_BUFFER_SIZE = 18;
+    public static final short OAD_CONN_INTERVAL = 12;
+    public static final int OAD_IMG_HDR_SIZE = 8;
+    public static final short OAD_SUPERVISION_TIMEOUT = 50;
+    public static final int PARSE_CRANK_DATA_COMPLETE = 20002;
+    public static final int PIRACY_TIP = 20023;
+    public static final int REFRESH_HISTORY_DATA = 20017;
+    public static final int REFRESH_RECORDS_DATA = 20016;
+    public static final int SCAN_DEVICE_BY_USER = 20020;
+    public static final long SEND_INTERVAL = 20;
+    public static final int STOP_SYNCHRONIZE = 20006;
+    public static final int SYNCHRONIZE_END = 20014;
+    public static final int SYNCHRONIZE_FOR_FIRST = 1;
+    public static final int SYNCHRONIZE_FOR_HISTORY = 3;
+    public static final int SYNCHRONIZE_FOR_RECORDS = 2;
+    public static final int SYNCHRONIZE_PROGRESS = 20013;
+    public static final int SYNCHRONIZE_START = 20012;
+    public static final long TIMER_INTERVAL = 1000;
+    public static final String UPGRADE_FILE_NAME = "bm_upgrade.bin";
+    public static final String UPLOAD_FEEDBACK_URL = "http://api.quicklynks.com:8080/v1/reportInterface?";
+    public static final String URL_FIRMWARE_UPGRADE_CHECK = "http://api.quicklynks.com:8080/v1/versionInterface?";
+    public static final byte[] FIRST_CHARGE_TEST = {-31};
+    public static final byte[] GET_VOLTAGE_COUNT = {-25, 1};
+    public static final byte[] SECOND_CHARGE_TEST = {-30};
+    public static final byte[] SPARKING_CMD = {-26, 1};
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:orientation="vertical" android:id="@id/ll_first_step" android:background="@color/color_353235" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textSize="@dimen/sp_20" android:textColor="@color/color_1998FF" android:gravity="center" android:id="@id/lable_title" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="70.0dip" android:text="@string/scond_step" android:lineSpacingExtra="@dimen/dp_5" android:layout_marginStart="@dimen/dp_40" android:layout_marginEnd="@dimen/dp_40" app:layout_constraintTop_toTopOf="parent" />
+    <TextView android:textSize="@dimen/sp_20" android:textColor="@color/color_1998FF" android:gravity="center" android:id="@id/tv_step" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" android:text="@string/gzscs" android:lineSpacingExtra="@dimen/dp_5" android:layout_marginStart="@dimen/dp_40" android:layout_marginEnd="@dimen/dp_40" app:layout_constraintTop_toBottomOf="@id/lable_title" />
+    <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="40.0dip" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/tv_step">
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_bg" />
+        <ImageView android:layout_gravity="center" android:id="@id/zz" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/icon_pointer" />
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

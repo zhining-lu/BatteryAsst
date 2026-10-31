@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="active_disconnected">Актыўнае адключэнне</string>
+    <string name="app_name">Battery Asst</string>
+    <string name="bbh">нумар версіі</string>
+    <string name="bzqj">Стандартны інтэрвал</string>
+    <string name="cancel">Адмяніць</string>
+    <string name="cdcs">Тэст зарадкі</string>
+    <string name="cdcsjg">Результаты тестирования системы зарядки</string>
+    <string name="cddy">Напружанне зарадкі</string>
+    <string name="cdz">Зарадка акумулятара</string>
+    <string name="cjwt">FAQ</string>
+    <string name="connect">Злучэнне ўдалося</string>
+    <string name="connect_fail">Памылка падключэння</string>
+    <string name="connect_success">Злучэнне ўдалося</string>
+    <string name="crank_volt">Пачатковае напружанне</string>
+    <string name="cxjc">Праверыць яшчэ раз</string>
+    <string name="dczc">Акумулятар нармальна</string>
+    <string name="de_1">1. Установите красный конец на положительный полюс батареи</string>
+    <string name="de_2">2. Установите черный конец на отрицательный полюс батареи</string>
+    <string name="de_3">3. Обратитесь к руководству по ремонту устройства</string>
+    <string name="device_language">Мова</string>
+    <string name="device_manager">Дыспетчар прылад</string>
+    <string name="disconnect">Адключыцеся!</string>
+    <string name="dl">Акумулятар</string>
+    <string name="dlbj">Сыгнал разраду батарэі</string>
+    <string name="dlpd">Нізкае напружанне</string>
+    <string name="dlrctz">Штодзённае апавяшчэнне аб батарэі</string>
+    <string name="dscddy">Напружанне зарадкі ў халастым рэжыме</string>
+    <string name="dscs">тэст бяздзейнасці</string>
+    <string name="dsdyw">Напружанне зараду ў халастым ходзе роўна :</string>
+    <string name="dyyc">ненармальнае напружанне</string>
+    <string name="dyzc">Нармальнае напружанне</string>
+    <string name="first_step">Першы крок</string>
+    <string name="fz">хвіліны</string>
+    <string name="gpsNotifyMsg">Для сканавання bluetooth патрабуецца дазвол на месцазнаходжанне</string>
+    <string name="gscddyw">Высакахуткасны стан зараднай напругі :</string>
+    <string name="gzscs">Тэст на высокай хуткасці</string>
+    <string name="jcsj">Время обнаружения</string>
+    <string name="jxs">Атрымліваць апавяшчэнні не больш за адзін раз кожныя дзевяць гадзін</string>
+    <string name="ksjc">Пачаць выяўленне</string>
+    <string name="no_connect">Не падключаны</string>
+    <string name="not_supported">Bluetooth не падтрымліваецца</string>
+    <string name="notifyTitle">Назва</string>
+    <string name="pickerview_cancel">Адмяніць</string>
+    <string name="pickerview_day" />
+    <string name="pickerview_hours" />
+    <string name="pickerview_minutes" />
+    <string name="pickerview_month" />
+    <string name="pickerview_seconds" />
+    <string name="pickerview_submit">Вядома</string>
+    <string name="pickerview_year" />
+    <string name="please_open_blue">Калі ласка, уключыце bluetooth</string>
+    <string name="qdcs">Пачаць тэст</string>
+    <string name="qddyjcjj">Вынік выяўлення напружання пры запуску~</string>
+    <string name="qdhce">Пожалуйста, запустите и проверьте еще раз</string>
+    <string name="qdsj">Час запуску:</string>
+    <string name="qdyctz">Пачаць апавяшчэнне аб выключэннях</string>
+    <string name="rjss">Апісанне праграмнага забеспячэння</string>
+    <string name="rqxz">Выбар даты</string>
+    <string name="scond_step">Другі крок</string>
+    <string name="setting">настройкі</string>
+    <string name="step_1">"Калі ласка, трымайце аўтамабіль у халастым рэжыме
+Калі ласка, уключыце фары"</string>
+    <string name="sx6">Атрымліваць апавяшчэнні не больш за адзін раз кожныя 6 гадзін</string>
+    <string name="system_default">Сістэмны прадвызначаны</string>
+    <string name="test_desc">"Запусціце аўтамабіль, тэстэр аўтаматычна завяршыць тэставанне сістэмы запуску і пакажа вынікі тэставання сістэмы запуску.
+Звычайна значэнне пускавога напружання ніжэй за 9,6 В з'яўляецца ненармальным, а вышэй за 9,6В нармальны"</string>
+    <string name="test_desc2">"1) Напружанне зарадкі: нармальная зарадка
+Сістэма паказвае, што магутнасць рухавіка нармальная, ніякіх праблем не выяўлена, 
+
+2) Напружанне зарадкі: нізкае
+Недастатковае напружанне зарадкі, калі ласка, праверце, ці не слізгае ці не адлучаны рэмень прывада рухавіка, і праверце, ці нармальнае злучэнне паміж астатнімі акумулятарамі рухавіка. Калі рэмень прывада і лінія спраўныя падключаны, выконвайце інструкцыі Вытворца рэкамендуе ліквідаваць непаладкі рухавіка, 
+
+3) Напружанне зарадкі: высокае
+Выходнае напружанне рухавіка занадта высокае. Паколькі большасць рухавікоў аўтамабіляў выкарыстоўваюць убудаваныя рэгулятары, рухавікі ў зборы неабходна замяніць. (У некаторых старамодных аўтамабілях выкарыстоўваюцца знешнія рэгулятары, калі ласка, заменіце іх непасрэдна рэгулятар). Звычайная мяжа напружання для аўтамабільных рэгулятараў напружання складае 14,7 +-0,5 У, занадта высокая напружанне зарадкі прывядзе да перазарадкі акумулятара, скарачэння тэрміну службы батарэі і яе выхаду з ладу, 
+
+4) Няма выхаднога напружання: не выяўлена выхаднае напружанне рухавіка, калі ласка, праверце, ці нармальныя лінія злучэння рухавіка і рэмень рухавіка."</string>
+    <string name="unknown_device">невядомая_прылада</string>
+    <string name="xhsj">Час адключэння:</string>
+    <string name="xssj">Час у шляху:</string>
+    <string name="yjfk">Пазнаёмцеся з водгукамі</string>
+</resources>

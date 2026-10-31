@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="active_disconnected">Déconnexion active</string>
+    <string name="app_name">Battery Asst</string>
+    <string name="bbh">numéro de version</string>
+    <string name="bzqj">Intervalle standard</string>
+    <string name="cancel">Annuler</string>
+    <string name="cdcs">Test de charge</string>
+    <string name="cdcsjg">Résultats des tests du système de charge</string>
+    <string name="cddy">Tension de charge</string>
+    <string name="cdz">Chargement de la batterie</string>
+    <string name="cjwt">Problème commun</string>
+    <string name="connect">de liaison</string>
+    <string name="connect_fail">La connexion a échoué</string>
+    <string name="connect_success">connexion réussie</string>
+    <string name="crank_volt">Tension de démarrage</string>
+    <string name="cxjc">Revérifier</string>
+    <string name="dczc">Batterie OK</string>
+    <string name="de_1">"1. Installez l'extrémité rouge sur le pôle positif de la batterie"</string>
+    <string name="de_2">"2. Installez l'extrémité noire sur le pôle négatif de la batterie"</string>
+    <string name="de_3">"3. Reportez-vous au manuel pour réparer l'appareil"</string>
+    <string name="device_language">Langue</string>
+    <string name="device_manager">"Gestion d'appareils"</string>
+    <string name="disconnect">"Bluetooth n'est pas pris en charge!"</string>
+    <string name="dl">Batterie</string>
+    <string name="dlbj">Alarme de batterie</string>
+    <string name="dlpd">Basse tension</string>
+    <string name="dlrctz">Notification quotidienne de la batterie</string>
+    <string name="dscddy">tension de charge au ralenti</string>
+    <string name="dscs">"test d'inactivité"</string>
+    <string name="dsdyw">La tension de charge au ralenti est :</string>
+    <string name="dyyc">tension anormale</string>
+    <string name="dyzc">Tension normale</string>
+    <string name="first_step">Première étape</string>
+    <string name="fz">minutes</string>
+    <string name="gpsNotifyMsg">La numérisation Bluetooth nécessite une autorisation de localisation</string>
+    <string name="gscddyw">La tension de charge à grande vitesse est :</string>
+    <string name="gzscs">Test haute vitesse</string>
+    <string name="jcsj">Temps de détection</string>
+    <string name="jxs">Recevoir des messages de notification au plus une fois toutes les neuf heures</string>
+    <string name="ksjc">Démarrer la détection</string>
+    <string name="no_connect">pas connecté</string>
+    <string name="not_supported">不支持蓝牙</string>
+    <string name="notifyTitle">indice</string>
+    <string name="pickerview_cancel">Annuler</string>
+    <string name="pickerview_day" />
+    <string name="pickerview_hours" />
+    <string name="pickerview_minutes" />
+    <string name="pickerview_month" />
+    <string name="pickerview_seconds" />
+    <string name="pickerview_submit">Sûr</string>
+    <string name="pickerview_year" />
+    <string name="please_open_blue">Veuillez activer le Bluetooth</string>
+    <string name="qdcs">Démarrer le test</string>
+    <string name="qddyjcjj">Résultat de la détection de la tension de démarrage~</string>
+    <string name="qdhce">Veuillez recommencer et tester à nouveau</string>
+    <string name="qdsj">Heure de démarrage:</string>
+    <string name="qdyctz">"Démarrer la notification d'exception"</string>
+    <string name="rjss">Description du logiciel</string>
+    <string name="rqxz">Sélection de date</string>
+    <string name="scond_step">Deuxième étape</string>
+    <string name="setting">"d'installation"</string>
+    <string name="step_1">"Veuillez laisser le véhicule au ralenti
+Veuillez allumer les phares"</string>
+    <string name="sx6">Recevoir des notifications au plus une fois toutes les 6heures</string>
+    <string name="system_default">Système par défaut</string>
+    <string name="test_desc">"Démarrez la voiture, le testeur terminera automatiquement le test du système de démarrage et affichera le résultat du test du système de démarrage.
+Habituellement, la valeur de la tension de démarrage est inférieure à 9,6V est anormale, supérieure à 9,6V est normale"</string>
+    <string name="test_desc2">"1) Tension de charge: charge normale 
+Le système indique que la sortie du moteur est normale, aucun problème n'est détecté, 
+
+2)Tension de charge: faible
+Tension de charge insuffisante, veuillez vérifier si la courroie d'entraînement du moteur patine ou est déconnectée, et vérifiez si la connexion de la ligne entre les batteries restantes du moteur est normale. Si la courroie d'entraînement et la ligne sont bien connecté, veuillez suivre les Le fabricant recommande de dépanner le moteur, 
+
+3) Tension de charge: élevée
+La tension de sortie du moteur est trop élevée. Étant donné que la plupart des moteurs de voiture utilisent des régulateurs intégrés, l'ensemble moteur doit être remplacé. (Certaines voitures anciennes utilisent des régulateurs externes, veuillez remplacer directement régulateur). La limite de tension habituelle pour les régulateurs de tension automobile est de 14,7 + -0,5 V, une tension de charge trop élevée surchargera la batterie, raccourcissant la durée de vie de la batterie et la faisant tomber en panne, 
+
+4) Aucune sortie de tension: aucune sortie de tension du moteur n'est détectée, veuillez vérifier si la ligne de connexion du moteur et la courroie du moteur sont normales."</string>
+    <string name="unknown_device">unknown_device</string>
+    <string name="xhsj">"Heure d'arrêt:"</string>
+    <string name="xssj">Temps de trajet:</string>
+    <string name="yjfk">Retour</string>
+</resources>

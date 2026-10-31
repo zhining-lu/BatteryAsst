@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/tab_app" android:id="@id/menu_home" android:title="" />
+    <item android:icon="@drawable/tab_car" android:id="@id/menu_car" android:title="" />
+    <item android:icon="@drawable/tab_battery" android:id="@id/menu_battery" android:title="" />
+    <item android:icon="@drawable/tab_record" android:id="@id/menu_me" android:title="" />
+</menu>
