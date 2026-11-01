@@ -6,7 +6,6 @@ import android.os.Looper;
 import android.os.Message;
 import android.view.View;
 import android.widget.TextView;
-import android.widget.Toast;
 import androidx.core.app.NotificationCompat;
 import com.ifly.battery.R;
 import com.ifly.battery.base.BaseFragment;
@@ -14,7 +13,6 @@ import com.ifly.battery.bean.Record;
 import com.ifly.battery.bean.VoltPoint;
 import com.ifly.battery.event.EventMessage;
 import com.ifly.battery.ui.HistoryActivity;
-import com.ifly.battery.utils.CsvExporter;
 import com.ifly.battery.utils.FDVoice;
 import com.ifly.battery.utils.SpUtils;
 import com.ifly.battery.view.DonutProgress;
@@ -53,25 +51,6 @@ public class HomeFragment extends BaseFragment {
     boolean isStart = false;
     private long startTime = -1;
 
-    public class ExportLongClick implements View.OnLongClickListener {
-        public ExportLongClick() {
-        }
-
-        @Override // android.view.View.OnLongClickListener
-        public boolean onLongClick(View view) {
-            String str;
-            long currentTimeMillis = System.currentTimeMillis();
-            String export = CsvExporter.export(view.getContext(), currentTimeMillis - 3600000, currentTimeMillis);
-            if (export != null) {
-                str = "已导出：" + export;
-            } else {
-                str = "导出失败：最近 1 小时没有电压数据";
-            }
-            Toast.makeText(view.getContext(), str, 1).show();
-            return true;
-        }
-    }
-
     @Override // com.ifly.battery.base.BaseFragment
     public int getLayoutId() {
         return R.layout.fragment_home1;
@@ -97,7 +76,6 @@ public class HomeFragment extends BaseFragment {
         this.tvNumber = (TextView) this.rootView.findViewById(R.id.tv_number);
         VoltChart voltChart = (VoltChart) this.rootView.findViewById(R.id.vc_chart);
         this.vcChart = voltChart;
-        voltChart.setOnLongClickListener(new ExportLongClick());
         this.tvStatus = (TextView) this.rootView.findViewById(R.id.tv_status);
         this.tvStatus1 = (TextView) this.rootView.findViewById(R.id.tv_status1);
         this.rootView.findViewById(R.id.tv_enlarge).setOnClickListener(new View.OnClickListener() { // from class: com.ifly.battery.fragment.HomeFragment.1
@@ -165,15 +143,16 @@ public class HomeFragment extends BaseFragment {
     }
 
     private void setValues() {
-        int i = 1;
-        List<VoltPoint> find = DataSupport.where("time > ?", String.valueOf(System.currentTimeMillis() - 300000)).find(VoltPoint.class);
-        ((SimpleDateFormat) SimpleDateFormat.getInstance()).applyPattern("HH:mm");
-        while (i < find.size()) {
-            VoltPoint voltPoint = find.get(i);
-            i++;
-            voltPoint.index = i;
-        }
-        this.vcChart.setList(find, System.currentTimeMillis() - 300000, 60000L);
+        // 整条曲线共用同一个"现在"：查询起点与时间轴起点必须完全一致，
+        // 否则两次 System.currentTimeMillis() 之间的差值会让曲线与刻度差几十毫秒并逐次累积。
+        long now = System.currentTimeMillis();
+        long windowStart = now - 300000;
+        List<VoltPoint> find = DataSupport
+                .where("time > ?", String.valueOf(windowStart))
+                .order("time asc")
+                .find(VoltPoint.class);
+        // 不再这里按下标改 index，X 坐标交由 VoltCurve 按 time 换算
+        this.vcChart.setList(find, windowStart, 60000L);
     }
 
     private synchronized void checkNumber() {

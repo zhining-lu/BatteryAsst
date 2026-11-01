@@ -48,6 +48,11 @@ public class VoltCurve extends View {
     private float x;
     private Paint y;
     private String z;
+    /**
+     * 时间轴总窗口长度（毫秒），与 times 刻度一起决定"一个点槽代表多少时间"。
+     * 默认 5 分钟（6 个刻度 × 60s），与 setStartTime / setDatas 的刻度重建同步更新。
+     */
+    private long windowMs = 300000L;
 
     public interface VoltCurveListener {
         void voltCurever();
@@ -94,7 +99,9 @@ public class VoltCurve extends View {
         this.y.setTextSize(ScreenUtils.dp2px(context, 12.0f));
         this.path = new Path();
         this.times = new String[this.q];
-        this.m = System.currentTimeMillis();
+        // 初始刻度默认显示「过去 5 分钟」，而不是「从此刻起往后 5 分钟」——
+        // 原来 m 取当前时刻，6 个刻度全是未来时间，没数据流入时看着就像和系统时间错开了。
+        this.m = System.currentTimeMillis() - this.windowMs;
         SimpleDateFormat simpleDateFormat = (SimpleDateFormat) SimpleDateFormat.getInstance();
         this.simpleDateFormat = simpleDateFormat;
         simpleDateFormat.applyPattern("HH:mm");
@@ -278,16 +285,27 @@ public class VoltCurve extends View {
 
     public void setDatas(List<VoltPoint> list, long j, long j2) {
         this.voltPoints = list;
-        if (list != null && j <= 0) {
-            this.m = j;
-            int size = list.size();
-            for (int i = 0; i < size; i++) {
-                VoltPoint voltPoint = list.get(i);
-                voltPoint.index = ((int) (voltPoint.time - j)) / 1000;
+
+        // 时间轴起点：调用方给了 startTime 就用它，否则沿用 setStartTime 维护的滚动窗口起点。
+        // 注意判定方向必须是 j > 0，原来写成 j <= 0，等于把「有起点」的情况丢掉，只处理了 j=0。
+        long windowStart = j > 0 ? j : this.m;
+
+        if (j > 0) {
+            // 先重建刻度，保证下面的点槽换算与屏幕上的时间刻度是同一套参数
+            if (j2 > 0) {
+                this.windowMs = (this.times.length - 1) * j2;
             }
+            SimpleDateFormat simpleDateFormat = (SimpleDateFormat) SimpleDateFormat.getInstance();
+            simpleDateFormat.applyPattern("HH:mm");
+            for (int i3 = 0; i3 < this.times.length; i3++) {
+                this.times[i3] = simpleDateFormat.format(Long.valueOf((i3 * j2) + j));
+            }
+            this.m = j;
         }
+
         this.path.reset();
-        if (list != null) {
+        if (list != null && !list.isEmpty()) {
+            this.assignIndexByTime(list, windowStart);
             for (int i2 = 0; i2 < list.size(); i2++) {
                 if (i2 == 0) {
                     this.path.moveTo(this.o + (list.get(i2).index * this.n) + this.i, b(list.get(i2).voltage));
@@ -296,22 +314,40 @@ public class VoltCurve extends View {
                 }
             }
         }
-        if (j > 0) {
-            SimpleDateFormat simpleDateFormat = (SimpleDateFormat) SimpleDateFormat.getInstance();
-            simpleDateFormat.applyPattern("HH:mm");
-            int i3 = 0;
-            while (true) {
-                String[] strArr = this.times;
-                if (i3 >= strArr.length) {
-                    break;
-                }
-                strArr[i3] = simpleDateFormat.format(Long.valueOf((i3 * j2) + j));
-                i3++;
-            }
-            this.m = j;
-        }
         this.v = false;
         postInvalidate();
+    }
+
+    /**
+     * 把每个点的 index 换算成「距时间轴起点的点槽数」。
+     * <p>
+     * 原来的实现直接用列表下标当 index：采样约 0.5s 一条，5 分钟窗口内有 600 个点，
+     * 而绘图区只有 300 个槽位，于是后面的点全被画到屏幕外，右半屏显示的是 2 分钟前的数据，
+     * 与右下角的"当前时间"刻度过不上。改成由 time 换算后，X 轴与时间刻度严格一致。
+     */
+    private void assignIndexByTime(List<VoltPoint> list, long windowStart) {
+        if (windowStart <= 0) {
+            // 没有可用的时间基准时保持调用方给的 index，避免整条曲线消失
+            return;
+        }
+        int slots = this.p > 0 ? this.p : 300;
+        long msPerSlot = this.windowMs / slots;
+        if (msPerSlot <= 0) {
+            msPerSlot = 1000L;
+        }
+        for (int i = 0; i < list.size(); i++) {
+            VoltPoint voltPoint = list.get(i);
+            long offset = voltPoint.time - windowStart;
+            if (offset < 0) {
+                offset = 0;
+            }
+            long index = offset / msPerSlot;
+            // 超出窗口的点照常画到图外，由 Canvas 自己裁掉（不要往边界上堆，否则右边缘会出现一条竖线）
+            if (index > slots * 4L) {
+                index = slots * 4L;
+            }
+            voltPoint.index = (int) index;
+        }
     }
 
     private float b(float f) {
@@ -347,6 +383,8 @@ public class VoltCurve extends View {
 
     public void setStartTime(long j) {
         this.m = j;
+        // 这里的刻度固定是每分钟一格，窗口总长 = (刻度数-1) × 60s
+        this.windowMs = (this.times.length - 1) * 60000L;
         int i = 0;
         while (true) {
             String[] strArr = this.times;

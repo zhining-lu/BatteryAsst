@@ -63,7 +63,9 @@
     <item type="id" name="bottom_navigation_bar" />
     <item type="id" name="btnCancel" />
     <item type="id" name="btnSubmit" />
+    <item type="id" name="btn_export" />
     <item type="id" name="btn_retry" />
+    <item type="id" name="btn_sim" />
     <item type="id" name="btn_start_test" />
     <item type="id" name="buttonPanel" />
     <item type="id" name="cancel_button" />

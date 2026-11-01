@@ -155,6 +155,32 @@ public class MainActivity extends BaseActivity {
     boolean isConnect = false;
     long timeGetData = 0;
 
+    /**
+     * 「模拟数据」开关（无设备演示模式）—— 接线原本没人调用的 what=0 随机数据循环。
+     *
+     * @return 0 = handler 未就绪（什么都没做）
+     *         1 = 已关闭模拟
+     *         2 = 已开始模拟
+     *         3 = 设备已连接，不允许模拟
+     */
+    public int toggleSimulation() {
+        Handler h = this.handler;
+        if (h == null) {
+            return 0;
+        }
+        // 队列里有 what=0 就说明正在模拟，停掉即可，不需要额外状态字段
+        if (h.hasMessages(0)) {
+            h.removeMessages(0);
+            return 1;
+        }
+        // 真机已连接时不要模拟，避免真假数据混在一起
+        if (this.isConnect) {
+            return 3;
+        }
+        h.sendEmptyMessageDelayed(0, 0L);
+        return 2;
+    }
+
     private static void pruneVoltPoints() {
         DataSupport.deleteAll((Class<?>) VoltPoint.class, "time < ?", String.valueOf(System.currentTimeMillis() - 604800000));
     }

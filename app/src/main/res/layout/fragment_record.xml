@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@id/mSwipeRefreshLayout" android:background="@color/color_353235" android:layout_width="fill_parent" android:layout_height="fill_parent"
+<LinearLayout android:orientation="vertical" android:background="@color/color_353235" android:layout_width="fill_parent" android:layout_height="fill_parent"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <androidx.recyclerview.widget.RecyclerView android:id="@id/mRecyclerView" android:layout_width="fill_parent" android:layout_height="fill_parent" />
-</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@id/mSwipeRefreshLayout" android:background="@color/color_353235" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/mRecyclerView" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_16" android:layout_marginRight="@dimen/dp_16" android:layout_marginTop="@dimen/dp_8" android:layout_marginBottom="@dimen/dp_12">
+        <Button android:id="@id/btn_sim" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:minHeight="44.0dip" android:text="模拟数据" android:textColor="@color/white" android:textSize="16.0sp" android:background="@drawable/btn_sim_bg" />
+        <Button android:id="@id/btn_export" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.5" android:layout_marginLeft="@dimen/dp_12" android:minHeight="44.0dip" android:text="导出全部数据" android:textColor="@color/white" android:textSize="16.0sp" android:background="@drawable/btn_disable_bg" />
+    </LinearLayout>
+</LinearLayout>

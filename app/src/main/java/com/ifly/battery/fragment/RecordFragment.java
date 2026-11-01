@@ -1,21 +1,33 @@
 package com.ifly.battery.fragment;
 
+import android.Manifest;
+import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.util.Log;
 import android.view.View;
+import android.widget.Button;
 import android.widget.Toast;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import com.chad.library.adapter.base.listener.OnItemClickListener;
 import com.chad.library.adapter.base.listener.OnItemLongClickListener;
+import com.ifly.battery.MainActivity;
 import com.ifly.battery.R;
 import com.ifly.battery.adapter.RecordAdapter;
 import com.ifly.battery.base.BaseFragment;
 import com.ifly.battery.bean.Record;
 import com.ifly.battery.ui.HistoryActivity;
 import com.ifly.battery.utils.CsvExporter;
+import com.ifly.battery.utils.ThreadPoolUtils;
 import com.ifly.battery.utils.TimeUtils;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -26,33 +38,114 @@ import org.litepal.crud.DataSupport;
 
 /* loaded from: classes.dex */
 public class RecordFragment extends BaseFragment {
+    private static final int REQ_WRITE_STORAGE = 10001;
+    private static final String BTN_EXPORT = "导出全部数据";
+    private static final String BTN_SIM = "模拟数据";
     private RecordAdapter adapter;
     private List<Record> list = new ArrayList();
     RecyclerView mRecyclerView;
     SwipeRefreshLayout swipeRefreshLayout;
 
-    public class ExportClick implements OnItemClickListener {
-        public ExportClick() {
-        }
+    /** 底部「导出全部数据」：置灰 -> 后台线程导出 -> 回主线程恢复并提示 */
+    public class ExportAll implements View.OnClickListener {
+        @Override // android.view.View.OnClickListener
+        public void onClick(View view) {
+            Button button = (Button) view;
+            button.setEnabled(false);
+            button.setText("正在导出全部数据…");
 
-        @Override // com.chad.library.adapter.base.listener.OnItemClickListener
-        public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
-            String str;
-            Record record = (Record) baseQuickAdapter.getData().get(i);
-            if (record == null) {
-                String export = CsvExporter.export(view.getContext(), record.getStartTime(), record.getEndTime());
-                if (export != null) {
-                    str = "已导出：" + export;
-                } else {
-                    str = "导出失败：该时段没有电压数据";
+            // Android 9 及以下写公共下载目录需要存储权限
+            if (Build.VERSION.SDK_INT < 29
+                    && ContextCompat.checkSelfPermission(view.getContext(),
+                            Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                FragmentActivity activity = RecordFragment.this.getActivity();
+                if (activity != null) {
+                    ActivityCompat.requestPermissions(activity,
+                            new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQ_WRITE_STORAGE);
+                    button.setEnabled(true);
+                    button.setText(BTN_EXPORT);
+                    Toast.makeText(view.getContext(),
+                            "需要存储权限才能写入下载目录，允许后再点一次导出", Toast.LENGTH_LONG).show();
+                    return;
                 }
-            } else {
-                str = "导出失败：记录为空";
             }
-            Toast.makeText(view.getContext(), str, 1).show();
+            ThreadPoolUtils.execute(new ExportJob(view.getContext(), button));
         }
     }
 
+    /** 后台线程：查库 + 写文件 */
+    public class ExportJob implements Runnable {
+        private final Button btn;
+        private final Context ctx;
+
+        ExportJob(Context context, Button button) {
+            this.ctx = context;
+            this.btn = button;
+        }
+
+        @Override // java.lang.Runnable
+        public void run() {
+            String path;
+            try {
+                long start = SystemClock.elapsedRealtime();
+                path = CsvExporter.exportAll(this.ctx);
+                Log.i("CsvExportElapsed", String.valueOf(SystemClock.elapsedRealtime() - start));
+            } catch (Throwable t) {
+                Log.e("CsvExportJob", Log.getStackTraceString(t));
+                path = null;
+            }
+            new Handler(Looper.getMainLooper()).post(new ExportDone(this.btn, path));
+        }
+    }
+
+    /** 回主线程更新按钮与提示 */
+    public class ExportDone implements Runnable {
+        private final Button btn;
+        private final String path;
+
+        ExportDone(Button button, String path) {
+            this.btn = button;
+            this.path = path;
+        }
+
+        @Override // java.lang.Runnable
+        public void run() {
+            this.btn.setEnabled(true);
+            this.btn.setText(BTN_EXPORT);
+            String msg = this.path != null
+                    ? "已导出：" + this.path
+                    : "导出失败：数据库里没有电压数据";
+            Toast.makeText(this.btn.getContext(), msg, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /** 底部「模拟数据」：开关无设备演示模式，返回值翻译成按钮文案 + Toast */
+    public class SimClick implements View.OnClickListener {
+        @Override // android.view.View.OnClickListener
+        public void onClick(View view) {
+            FragmentActivity activity = RecordFragment.this.getActivity();
+            if (activity == null || !(activity instanceof MainActivity)) {
+                return;
+            }
+            int result = ((MainActivity) activity).toggleSimulation();
+            Button button = (Button) view;
+            String msg;
+            if (result == 1) {
+                button.setText(BTN_SIM);
+                msg = "已关闭模拟数据";
+            } else if (result == 2) {
+                button.setText("关闭模拟");
+                msg = "正在使用模拟数据：每 0.6 秒生成一条 5~14V 随机电压";
+            } else if (result == 3) {
+                msg = "设备已连接，无需模拟数据";
+            } else {
+                return;
+            }
+            Toast.makeText(view.getContext(), msg, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /** 长按记录条目：打开该小时的历史曲线 */
     public class ViewCurve implements OnItemLongClickListener {
         public ViewCurve() {
         }
@@ -60,14 +153,14 @@ public class RecordFragment extends BaseFragment {
         @Override // com.chad.library.adapter.base.listener.OnItemLongClickListener
         public boolean onItemLongClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
             Record record = (Record) baseQuickAdapter.getData().get(i);
-            if (record != null) {
+            if (record == null) {
                 return true;
             }
             Calendar calendar = Calendar.getInstance();
             calendar.setTimeInMillis(record.getStartTime());
-            calendar.set(12, 0);
-            calendar.set(13, 0);
-            calendar.set(14, 0);
+            calendar.set(Calendar.MINUTE, 0);
+            calendar.set(Calendar.SECOND, 0);
+            calendar.set(Calendar.MILLISECOND, 0);
             long timeInMillis = calendar.getTimeInMillis();
             FragmentActivity activity = RecordFragment.this.getActivity();
             activity.startActivity(new Intent(activity, (Class<?>) HistoryActivity.class).putExtra("hour", timeInMillis));
@@ -102,8 +195,20 @@ public class RecordFragment extends BaseFragment {
         RecordAdapter recordAdapter = new RecordAdapter(this.list);
         this.adapter = recordAdapter;
         this.mRecyclerView.setAdapter(recordAdapter);
-        recordAdapter.setOnItemClickListener(new ExportClick());
+
         recordAdapter.setOnItemLongClickListener(new ViewCurve());
+
+        // 底部按钮 -> 导出全部时间段数据
+        View exportButton = this.rootView.findViewById(R.id.btn_export);
+        if (exportButton != null) {
+            exportButton.setOnClickListener(new ExportAll());
+        }
+        // 「模拟数据」按钮 -> 开关无设备演示模式
+        View simButton = this.rootView.findViewById(R.id.btn_sim);
+        if (simButton != null) {
+            simButton.setOnClickListener(new SimClick());
+        }
+
         loadData();
     }
 

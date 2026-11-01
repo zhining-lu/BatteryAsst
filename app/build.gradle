@@ -11,8 +11,8 @@ android {
         applicationId "com.ifly.battery"
         minSdk 21
         targetSdk 32
-        versionCode 8
-        versionName "1.07-p4"
+        versionCode 11
+        versionName "1.07-p7"
     }
 
     buildTypes {
