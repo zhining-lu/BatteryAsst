@@ -89,7 +89,7 @@ public class HistoryActivity extends BaseActivity {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("HH:mm", Locale.getDefault());
         this.tvEnd.setText(simpleDateFormat.format(new Date(j)) + " - " + simpleDateFormat.format(new Date(j + 3600000)));
         this.graphView.setXLabels(buildLabels(j));
-        this.graphView.setData(buildBuckets(DataSupport.where("time >= ? and time < ?", String.valueOf(j), String.valueOf(3600000 + j)).order("time asc").find(VoltPoint.class), j));
+        this.graphView.setData(buildBuckets(DataSupport.where("time >= ? and time < ?", String.valueOf(j), String.valueOf(3600000 + j)).order("time asc").find(VoltPoint.class), j), j);
     }
 
     @Override // com.ifly.battery.base.BaseActivity

@@ -2,15 +2,18 @@
 <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
     <androidx.appcompat.widget.Toolbar android:id="@id/toolbar" android:background="@color/color_353235" android:layout_width="fill_parent" android:layout_height="@dimen/dp_54" app:contentInsetStart="0.0dip">
-        <LinearLayout android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content">
-            <TextView android:textSize="@dimen/sp_18" android:textColor="@color/white" android:ellipsize="end" android:id="@id/tv_start" android:padding="@dimen/dp_10" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" />
-            <TextView android:textSize="@dimen/sp_18" android:textColor="@color/white" android:paddingStart="@dimen/dp_2" android:paddingEnd="@dimen/dp_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="  " />
-            <TextView android:textSize="@dimen/sp_18" android:textColor="@color/white" android:ellipsize="end" android:id="@id/tv_end" android:padding="@dimen/dp_10" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" />
+        <!-- 切小时按钮必须在标题之前声明：Toolbar 测量子视图时按声明顺序累加已用宽度，
+             若把 fill_parent 的标题放前面，按钮会被挤成 0 宽（整组看不见）。
+             两个子视图都用 wrap_content，标题居中、按钮靠右，互不重叠。 -->
+        <LinearLayout android:layout_gravity="end|center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/dp_10" android:orientation="horizontal">
+            <Button android:id="@id/hour_prev" android:layout_width="@dimen/dp_34" android:layout_height="@dimen/dp_34" android:minWidth="0.0dip" android:minHeight="0.0dip" android:padding="0.0dip" android:includeFontPadding="false" android:gravity="center" android:text="&#8249;" android:textColor="@color/white" android:textSize="@dimen/sp_18" app:backgroundTint="@color/color_1998FF" app:cornerRadius="@dimen/dp_8" android:contentDescription="前一小时" />
+            <Button android:id="@id/hour_next" android:layout_width="@dimen/dp_34" android:layout_height="@dimen/dp_34" android:layout_marginLeft="@dimen/dp_6" android:minWidth="0.0dip" android:minHeight="0.0dip" android:padding="0.0dip" android:includeFontPadding="false" android:gravity="center" android:text="&#8250;" android:textColor="@color/white" android:textSize="@dimen/sp_18" app:backgroundTint="@color/color_1998FF" app:cornerRadius="@dimen/dp_8" android:contentDescription="后一小时" />
+        </LinearLayout>
+        <LinearLayout android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+            <TextView android:textSize="15.0sp" android:textColor="@color/white" android:ellipsize="end" android:id="@id/tv_start" android:paddingLeft="@dimen/dp_6" android:paddingRight="@dimen/dp_6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" />
+            <TextView android:textSize="15.0sp" android:textColor="@color/white" android:paddingStart="@dimen/dp_2" android:paddingEnd="@dimen/dp_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="  " />
+            <TextView android:textSize="15.0sp" android:textColor="@color/white" android:ellipsize="end" android:id="@id/tv_end" android:paddingLeft="@dimen/dp_6" android:paddingRight="@dimen/dp_6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" />
         </LinearLayout>
     </androidx.appcompat.widget.Toolbar>
-    <LinearLayout android:orientation="horizontal" android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingLeft="16.0dip" android:paddingRight="16.0dip" android:paddingTop="6.0dip" android:paddingBottom="6.0dip">
-        <Button android:id="@id/hour_prev" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:minHeight="40.0dip" android:text="&#171; 前一小时" android:textColor="@color/white" android:textSize="14.0sp" android:background="@drawable/btn_disable_bg" android:paddingLeft="8.0dip" android:paddingRight="8.0dip" />
-        <Button android:id="@id/hour_next" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginLeft="12.0dip" android:minHeight="40.0dip" android:text="后一小时 &#187;" android:textColor="@color/white" android:textSize="14.0sp" android:background="@drawable/btn_disable_bg" android:paddingLeft="8.0dip" android:paddingRight="8.0dip" />
-    </LinearLayout>
     <com.ifly.battery.view.HistoryGraphView android:id="@id/graph_view" android:background="#ff000000" android:paddingTop="28.0dip" android:paddingRight="48.0dip" android:paddingBottom="12.0dip" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
 </LinearLayout>

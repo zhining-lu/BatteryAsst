@@ -5,14 +5,11 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.util.AttributeSet;
-import android.util.Log;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.TextView;
-import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
@@ -24,7 +21,6 @@ public class HistoryGraphView extends View {
     private float[] datas;
     private Paint graphPaint;
     private Paint gridPaint;
-    private List<Object[]> list;
     private List<PointInfo> pointS;
     private float rx;
     private float ry;
@@ -44,14 +40,8 @@ public class HistoryGraphView extends View {
     private int yCount;
     private float yDistance;
     private String[] yScaleText;
-
-    private float caculatePercent(float f) {
-        float f2 = (f - 12.0f) / 0.6f;
-        if (f2 < 0.0f) {
-            return 0.0f;
-        }
-        return f2;
-    }
+    /** 当前这 720 个槽（每槽 5 秒）对应的时间窗起点，就是选中整点的小时起点 */
+    private long startTime;
 
     public void setXLabels(String[] strArr) {
         this.xScaleText = strArr;
@@ -157,59 +147,32 @@ public class HistoryGraphView extends View {
         caculateZeroPoint();
     }
 
-    public void setData(List<Object[]> list) {
-        this.list = list;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            float[] fArr = this.datas;
-            if (i2 >= fArr.length) {
-                break;
-            }
-            fArr[i2] = -1.0f;
-            i2++;
+    /**
+     * 灌入一小时的数据。
+     * <p>
+     * 原来的实现按「一天中的第几分钟 / 2」换算数组下标（一天 720 格），但调用方
+     * {@code HistoryActivity.buildBuckets} 给的是「距所选整点 5 秒一格」的 720 个桶（正好 1 小时），
+     * 两套坐标差了 24 倍，数据点全被画到图宽 2.6 倍以外，所以历史页一条线都看不到。
+     * 现在直接用桶在列表中的位置当下标，1 小时 = 720 格，与刻度（10 分钟一格）严格对应。
+     *
+     * @param list      每项为 {Float 电压（无数据为 -1）, Long 该桶起始毫秒}
+     * @param startTime 时间窗起点（选中整点的小时起点）
+     */
+    public void setData(List<Object[]> list, long startTime) {
+        this.startTime = startTime;
+        for (int i = 0; i < this.datas.length; i++) {
+            this.datas[i] = -1.0f;
         }
-        new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault());
-        Calendar calendar = Calendar.getInstance();
-        if (list == null || list.isEmpty()) {
-            while (true) {
-                float[] fArr2 = this.datas;
-                if (i >= fArr2.length) {
-                    break;
-                }
-                fArr2[i] = -1.0f;
-                i++;
-            }
-        } else {
-            for (int i3 = 0; i3 < list.size(); i3++) {
+        if (list != null) {
+            int size = Math.min(list.size(), this.datas.length);
+            for (int i = 0; i < size; i++) {
                 try {
-                    calendar.setTime(new Date(((Long) list.get(i3)[1]).longValue()));
-                    this.datas[((calendar.get(11) * 60) + calendar.get(12)) / 2] = ((Float) list.get(i3)[0]).floatValue();
-                } catch (Exception unused) {
+                    this.datas[i] = ((Float) list.get(i)[0]).floatValue();
+                } catch (Exception ignored) {
                 }
             }
-            calendar.setTime(new Date(((Long) list.get(list.size() - 1)[1]).longValue()));
-            int i4 = (((calendar.get(11) * 60) + calendar.get(12)) / 2) + 1;
-            while (true) {
-                float[] fArr3 = this.datas;
-                if (i4 >= fArr3.length) {
-                    break;
-                }
-                fArr3[i4] = -1.0f;
-                i++;
-                i4++;
-            }
-            Log.d("DataSync", "data size=" + this.datas.length + " count=" + i);
         }
         invalidate();
-    }
-
-    private float caculateXPreMunite() {
-        return this.xDistance / 60.0f;
-    }
-
-    private float caculateYPercent() {
-        return this.yDistance / 0.25f;
     }
 
     private void caculateScaleArea() {
@@ -235,7 +198,6 @@ public class HistoryGraphView extends View {
     @Override // android.view.View
     public void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        System.out.println("开始画图");
         drawGrid(canvas);
         drawScaleText(canvas);
         drawData(canvas);
@@ -290,93 +252,57 @@ public class HistoryGraphView extends View {
         }
     }
 
+    /**
+     * 画曲线：720 个槽（每槽 5 秒）铺满 1 小时，一个刻度间距（10 分钟）= 120 个槽。
+     * 原来按「2 分钟一格 × 720 格 = 24 小时」来排 x，和 1 小时的刻度完全对不上。
+     */
     private void drawData(Canvas canvas) {
-        boolean z;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        Log.d("DataSync", "画点开始");
         this.pointS.clear();
         Path path = new Path();
-        float caculateXPreMunite = caculateXPreMunite() + this.x0;
-        float caculateYPercent = this.y0 - (caculateYPercent() * caculatePercent(this.datas[0]));
-        float caculateYPercent2 = caculateYPercent();
-        if (caculateYPercent < getPaddingTop()) {
-            caculateYPercent = getPaddingTop();
-        }
-        float f5 = caculateYPercent;
+        float stepX = this.xDistance / 120.0f;
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("HH:mm", Locale.getDefault());
-        Calendar calendar = Calendar.getInstance();
-        try {
-            calendar.setTime(simpleDateFormat.parse("00:01"));
-        } catch (ParseException e) {
-            e.printStackTrace();
-        }
-        simpleDateFormat.format(calendar.getTime());
-        Log.d("historyData", "y0=" + this.y0);
-        Log.d("historyData", "tempY=" + caculateYPercent2);
-        int i = 0;
-        boolean z2 = false;
-        while (i < this.datas.length) {
-            float caculateXPreMunite2 = caculateXPreMunite + (caculateXPreMunite() * 2.0f);
-            float[] fArr = this.datas;
-            if (fArr[i] != -1.0f) {
-                if (fArr[i] < 11.0f) {
-                    if (fArr[i] < 9.0f) {
-                        fArr[i] = 9.0f;
-                    }
-                    f3 = this.y0;
-                    f4 = ((this.datas[i] - 9.0f) * (caculateYPercent2 / 4.0f)) / 2.0f;
-                    f5 = f3 - f4;
-                } else if (fArr[i] > 13.0f) {
-                    if (fArr[i] > 15.0f) {
-                        fArr[i] = 15.0f;
-                    }
-                    f3 = this.y0;
-                    float f6 = caculateYPercent2 / 4.0f;
-                    f4 = (((this.datas[i] - 13.0f) * f6) / 2.0f) + (f6 * 3.0f);
-                    f5 = f3 - f4;
-                } else {
-                    // 11~13V 区间：y 直接由电压换算，不再走 f3/f4 分支
-                    float f7 = caculateYPercent2 / 4.0f;
-                    f5 = this.y0 - (((fArr[i] - 11.0f) * f7) + f7);
+        float x = this.x0;
+        boolean started = false;
+        for (int i = 0; i < this.datas.length; i++) {
+            float voltage = this.datas[i];
+            if (voltage != -1.0f) {
+                float y = voltageToY(voltage);
+                if (!started) {
+                    path.moveTo(x, y);
+                    started = true;
                 }
-                Log.d("historyData", "datas" + i + "=" + this.datas[i]);
-                StringBuilder sb = new StringBuilder();
-                sb.append("y=");
-                sb.append(f5);
-                Log.d("historyData", sb.toString());
-            }
-            if (f5 < getPaddingTop()) {
-                f5 = getPaddingTop();
-            }
-            if (z2) {
-                z = z2;
+                path.lineTo(x, y);
+                canvas.drawPoint(x, y, this.graphPaint);
+                this.pointS.add(new PointInfo(x, y, voltage,
+                        simpleDateFormat.format(new Date(this.startTime + i * 5000L))));
             } else {
-                path.moveTo(caculateXPreMunite2, f5);
-                z = true;
+                // 断档：断开当前子路径，下一段重新 moveTo
+                started = false;
             }
-            float paddingTop = f5 < ((float) getPaddingTop()) ? getPaddingTop() : f5;
-            if (this.datas[i] != -1.0f) {
-                path.lineTo(caculateXPreMunite2, paddingTop);
-                canvas.drawPoint(caculateXPreMunite2, paddingTop, this.graphPaint);
-                f = paddingTop;
-                f2 = caculateYPercent2;
-                this.pointS.add(new PointInfo(caculateXPreMunite2, paddingTop, this.datas[i], simpleDateFormat.format(calendar.getTime())));
-                z2 = z;
-            } else {
-                f = paddingTop;
-                f2 = caculateYPercent2;
-                z2 = false;
-            }
-            calendar.add(12, 2);
-            i++;
-            caculateXPreMunite = caculateXPreMunite2;
-            caculateYPercent2 = f2;
-            f5 = f;
+            x += stepX;
         }
         canvas.drawPath(path, this.graphPaint);
+    }
+
+    /**
+     * 电压 → y 坐标。纵轴刻度 9 / 11 / 12 / 13 / 15V 对应 y0 往上 0/1/2/3/4 格，
+     * 9~11V 压成半格、13~15V 压成半格，保持原图的分段比例。
+     */
+    private float voltageToY(float voltage) {
+        if (voltage < 9.0f) {
+            voltage = 9.0f;
+        } else if (voltage > 15.0f) {
+            voltage = 15.0f;
+        }
+        float y;
+        if (voltage < 11.0f) {
+            y = this.y0 - ((voltage - 9.0f) * this.yDistance / 2.0f);
+        } else if (voltage <= 13.0f) {
+            y = this.y0 - (((voltage - 11.0f) * this.yDistance) + this.yDistance);
+        } else {
+            y = this.y0 - ((((voltage - 13.0f) * this.yDistance) / 2.0f) + (this.yDistance * 3.0f));
+        }
+        return Math.max(y, getPaddingTop());
     }
 
     private void drawSelectedLineAndPoint(Canvas canvas) {
