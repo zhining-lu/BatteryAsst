@@ -1,0 +1,27 @@
+# 由 git 自动识别文本/二进制；文本以 LF 存入仓库，检出时保持原生换行
+* text=auto
+
+# Windows 脚本必须保留 CRLF，否则 cmd 解析会出错
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 二进制文件：不做换行符转换、不做文本 diff
+*.apk    binary
+*.idsig  binary
+*.jar    binary
+*.zip    binary
+*.dex    binary
+*.so     binary
+*.wav    binary
+*.mp3    binary
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.webp   binary
+*.ttf    binary
+*.jks    binary
+*.keystore binary
+
+# Gradle wrapper 的 jar 不要被当成文本
+gradle/wrapper/gradle-wrapper.jar binary
