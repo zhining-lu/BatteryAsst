@@ -1,6 +1,6 @@
 <litepal>
     <dbname value="file"/>
-    <version value="2"/>
+    <version value="3"/>
     <list>
         <mapping class="com.ifly.battery.bean.Record"/>
         <mapping class="com.ifly.battery.bean.VoltPoint"/>

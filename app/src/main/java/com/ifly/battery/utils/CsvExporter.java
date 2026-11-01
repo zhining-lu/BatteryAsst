@@ -32,9 +32,12 @@ public class CsvExporter {
     /**
      * 导出全部电压采样（不限时间段），一条采样一行：
      * <pre>
-     * time,voltage
-     * 2026-11-01 00:17:56.512,12.58
+     * time,voltage,source
+     * 2026-11-01 15:44:53.123 +0800,12.58,BLE:AA:BB:CC:DD:EE:01
+     * 2026-11-01 15:44:53.623 +0800,12.61,SIM
      * </pre>
+     * time 是完整的本地时间（日期 + 时分秒 + 毫秒 + 时区偏移），source 标明该条数据的来源
+     * （真机 BLE 带设备 MAC，无设备演示模式为 SIM，加字段前的历史数据为 UNKNOWN）。
      * Cursor 流式读取 + 分批写盘，7 天满量（约 120 万行）也不会 OOM。
      * 默认落盘到公共「下载」目录。
      *
@@ -45,11 +48,14 @@ public class CsvExporter {
         OutputStream stream = null;
         try {
             String table = DBUtility.getTableNameByClassName("com.ifly.battery.bean.VoltPoint");
-            String sql = "select time, voltage from " + table + " order by time asc";
             SQLiteDatabase db = LitePal.getDatabase();
             if (db == null) {
                 return null;
             }
+            // 老库可能还没升级出 source 列，缺列时退回两列导出，别让整次导出失败
+            boolean hasSource = hasColumn(db, table, "source");
+            String sql = "select time, voltage" + (hasSource ? ", source" : "")
+                    + " from " + table + " order by time asc";
             cursor = db.rawQuery(sql, null);
             if (cursor == null) {
                 return null;
@@ -100,14 +106,19 @@ public class CsvExporter {
 
             BufferedOutputStream out = new BufferedOutputStream(stream, 65536);
             StringBuilder buf = new StringBuilder();
-            SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.US);
-            buf.append("time,voltage\n");
+            // 完整时间：日期 + 时分秒 + 毫秒 + 时区（Z 输出 +0800 这种形式，API 21 也认）
+            SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS Z", Locale.US);
+            buf.append("time,voltage").append(hasSource ? ",source" : "").append('\n');
 
             int rows = 0;
             for (boolean has = cursor.moveToFirst(); has; has = cursor.moveToNext()) {
                 buf.append(dateFormat.format(new Date(cursor.getLong(0))));
                 buf.append(',');
                 appendVoltage(buf, cursor.getFloat(1));
+                if (hasSource) {
+                    buf.append(',');
+                    appendCsvField(buf, cursor.getString(2));
+                }
                 buf.append('\n');
                 rows++;
                 if (rows >= FLUSH_ROWS) {
@@ -141,6 +152,44 @@ public class CsvExporter {
             sb.append('0');
         }
         sb.append(fraction);
+    }
+
+    /** 表里是否已经有这一列（老库未升级时用来降级导出） */
+    private static boolean hasColumn(SQLiteDatabase db, String table, String column) {
+        Cursor cursor = null;
+        try {
+            cursor = db.rawQuery("pragma table_info(" + table + ")", null);
+            if (cursor == null) {
+                return false;
+            }
+            int nameIndex = cursor.getColumnIndex("name");
+            while (cursor.moveToNext()) {
+                if (column.equalsIgnoreCase(cursor.getString(nameIndex))) {
+                    return true;
+                }
+            }
+        } catch (Throwable t) {
+            Log.e(TAG, Log.getStackTraceString(t));
+        } finally {
+            if (cursor != null) {
+                cursor.close();
+            }
+        }
+        return false;
+    }
+
+    /** 数据来源等文本列：空值输出 UNKNOWN，含逗号/引号/换行时按 CSV 规则加引号 */
+    private static void appendCsvField(StringBuilder sb, String value) {
+        if (value == null || value.trim().length() == 0) {
+            sb.append("UNKNOWN");
+            return;
+        }
+        if (value.indexOf(',') < 0 && value.indexOf('"') < 0
+                && value.indexOf('\n') < 0 && value.indexOf('\r') < 0) {
+            sb.append(value);
+            return;
+        }
+        sb.append('"').append(value.replace("\"", "\"\"")).append('"');
     }
 
     /** 缓冲区内容整体写出并清空 */

@@ -69,6 +69,8 @@ public class MainActivity extends BaseActivity {
     private static final String FRAGMENT_TAG_MINE = "fragment_mine";
     private static final String KEY_FRAGMENT_TAG = "fragment_tag";
     public static boolean d;
+    /** 无设备演示模式的数据来源标记，导出 CSV 时写入 source 列 */
+    public static final String SOURCE_SIM = "SIM";
     private BluetoothGattCharacteristic characteristic;
     FrameLayout container;
     private Dialog dialog;
@@ -96,6 +98,7 @@ public class MainActivity extends BaseActivity {
                 VoltPoint voltPoint = new VoltPoint();
                 voltPoint.time = System.currentTimeMillis();
                 voltPoint.voltage = Float.parseFloat(str);
+                voltPoint.source = SOURCE_SIM;
                 voltPoint.save();
                 EventBusUtils.postSticky(eventMessage);
                 MainActivity.this.handler.sendEmptyMessageDelayed(0, 600L);
@@ -603,8 +606,29 @@ public class MainActivity extends BaseActivity {
             VoltPoint voltPoint = new VoltPoint();
             voltPoint.time = System.currentTimeMillis();
             voltPoint.voltage = Float.parseFloat(format);
+            voltPoint.source = currentSource();
             voltPoint.save();
             EventBusUtils.post(eventMessage);
         }
+    }
+
+    /**
+     * 当前数据的来源标记，写进 VoltPoint.source 后导出 CSV 直接可见。
+     * 形如 "BLE:AA:BB:CC:DD:EE:01"；取不到 MAC 时退化成 "BLE"。
+     */
+    private String currentSource() {
+        BleDevice device = this.mDevice;
+        String mac = device != null ? device.getMac() : null;
+        if (TextUtils.isEmpty(mac)) {
+            // 落库的 key 历史上有大小写两种写法（onConnectSuccess 写 "MAC"，扫描结果写 "mac"），都试一遍
+            mac = SpUtils.getSp(this).getString("mac", "");
+            if (TextUtils.isEmpty(mac)) {
+                mac = SpUtils.getSp(this).getString("MAC", "");
+            }
+        }
+        if (TextUtils.isEmpty(mac)) {
+            return "BLE";
+        }
+        return "BLE:" + mac.trim().toUpperCase(Locale.US);
     }
 }
