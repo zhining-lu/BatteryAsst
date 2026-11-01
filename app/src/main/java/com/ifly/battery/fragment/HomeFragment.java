@@ -50,6 +50,8 @@ public class HomeFragment extends BaseFragment {
     private boolean isFirst = false;
     boolean isStart = false;
     private long startTime = -1;
+    /** 时间轴窗口长度：6 个「每分钟」刻度 = 5 分钟，与 setList(list, start, 60000) 对应 */
+    private static final long WINDOW_MS = 300000L;
 
     @Override // com.ifly.battery.base.BaseFragment
     public int getLayoutId() {
@@ -143,16 +145,18 @@ public class HomeFragment extends BaseFragment {
     }
 
     private void setValues() {
-        // 整条曲线共用同一个"现在"：查询起点与时间轴起点必须完全一致，
-        // 否则两次 System.currentTimeMillis() 之间的差值会让曲线与刻度差几十毫秒并逐次累积。
         long now = System.currentTimeMillis();
-        long windowStart = now - 300000;
+        // 时间轴按真实的 5 分钟整点分段（15:30 / 15:35 / 15:40 …），刻度就是钟表上的分钟。
+        // 曲线每一笔都画在「它真实发生的时刻」对应的位置上，所以起点不会是最左边，
+        // 而是它实际开始记录的那一刻（例如 15:32 打开 → 曲线从 2/5 处开始往右长）。
+        long blockStart = now - (now % WINDOW_MS);
         List<VoltPoint> find = DataSupport
-                .where("time > ?", String.valueOf(windowStart))
+                .where("time >= ? and time < ?",
+                        String.valueOf(blockStart),
+                        String.valueOf(blockStart + WINDOW_MS))
                 .order("time asc")
                 .find(VoltPoint.class);
-        // 不再这里按下标改 index，X 坐标交由 VoltCurve 按 time 换算
-        this.vcChart.setList(find, windowStart, 60000L);
+        this.vcChart.setList(find, blockStart, 60000L);
     }
 
     private synchronized void checkNumber() {

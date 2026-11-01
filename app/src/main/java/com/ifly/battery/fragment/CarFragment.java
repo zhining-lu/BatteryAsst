@@ -129,17 +129,18 @@ public class CarFragment extends BaseFragment {
 
     private void setValues() {
         long startTime = this.bmChart.getStartTime();
-        if (240000 + startTime < System.currentTimeMillis()) {
-            this.bmChart.setStartTime(startTime + 60000);
+        long now = System.currentTimeMillis();
+        // 窗口宽 5 分钟：曲线走到最右边才向前滚 1 分钟。
+        // 原来在 start+240s 就滚动，最新那 1 分钟的点会落到图外看不见。
+        while (startTime + 300000L < now) {
+            startTime += 60000L;
         }
-        int i = 0;
-        List<VoltPoint> find = DataSupport.where("time > ?", this.bmChart.getStartTime() + "").find(VoltPoint.class);
-        ((SimpleDateFormat) SimpleDateFormat.getInstance()).applyPattern("HH:mm");
-        while (i < find.size()) {
-            VoltPoint voltPoint = find.get(i);
-            i++;
-            voltPoint.index = i;
+        if (startTime != this.bmChart.getStartTime()) {
+            this.bmChart.setStartTime(startTime);
         }
+        List<VoltPoint> find = DataSupport.where("time > ?", String.valueOf(startTime))
+                .order("time asc").find(VoltPoint.class);
+        // X 坐标由 VoltCurve 按 (time - startTime) 换算（起点沿用 setStartTime 维护的窗口）
         this.bmChart.setList(find, 0L, 1000L);
     }
 

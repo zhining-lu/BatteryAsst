@@ -99,9 +99,10 @@ public class VoltCurve extends View {
         this.y.setTextSize(ScreenUtils.dp2px(context, 12.0f));
         this.path = new Path();
         this.times = new String[this.q];
-        // 初始刻度默认显示「过去 5 分钟」，而不是「从此刻起往后 5 分钟」——
-        // 原来 m 取当前时刻，6 个刻度全是未来时间，没数据流入时看着就像和系统时间错开了。
-        this.m = System.currentTimeMillis() - this.windowMs;
+        // 初始刻度对齐到「整 5 分钟」分段（15:30 / 15:35 …），刻度值就是钟表分钟；
+        // 真正使用的起点由调用方通过 setList/setStartTime 传入（同样是分块对齐的）覆盖。
+        long now = System.currentTimeMillis();
+        this.m = now - (now % this.windowMs);
         SimpleDateFormat simpleDateFormat = (SimpleDateFormat) SimpleDateFormat.getInstance();
         this.simpleDateFormat = simpleDateFormat;
         simpleDateFormat.applyPattern("HH:mm");
