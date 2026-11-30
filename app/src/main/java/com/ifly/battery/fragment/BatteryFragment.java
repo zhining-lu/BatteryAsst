@@ -16,6 +16,7 @@ import com.ifly.battery.base.BaseFragment;
 import com.ifly.battery.bean.VoltPoint;
 import com.ifly.battery.event.EventMessage;
 import com.ifly.battery.ui.Test2Activity;
+import com.ifly.battery.utils.DbTask;
 import com.ifly.battery.utils.ToastUtils;
 import com.ifly.battery.view.StripeProgress;
 import java.text.SimpleDateFormat;
@@ -25,6 +26,9 @@ import org.litepal.crud.DataSupport;
 
 /* loaded from: classes.dex */
 public class BatteryFragment extends BaseFragment {
+    /** 开始检测的最低电压 */
+    private static final float MIN_START_VOLTAGE = 13.5f;
+
     private StripeProgress dsProgress;
     private boolean isCheck;
     private LinearLayout llFirstStep;
@@ -49,6 +53,75 @@ public class BatteryFragment extends BaseFragment {
 
     private void checkNumber2() {
     }
+
+    /** 最近 5 秒内的最高电压；没有数据返回 0（原来内联在三个地方的主线程查询） */
+    private static float maxVoltageLast5s() {
+        List<VoltPoint> last5s = DataSupport
+                .where("time > ?", (System.currentTimeMillis() - 5000) + "")
+                .find(VoltPoint.class);
+        float max = 0.0f;
+        for (int i = 0; i < last5s.size(); i++) {
+            if (last5s.get(i).voltage > max) {
+                max = last5s.get(i).voltage;
+            }
+        }
+        return max;
+    }
+
+    /** 「开始检测」：最近 5 秒最高电压达标才开始 10 秒检测，否则提示"请打火" */
+    private final DbTask<Float> startTestTask = new DbTask<>(BatteryFragment::maxVoltageLast5s, max -> {
+        if (!isAdded() || max == null) {
+            return;
+        }
+        if (max >= MIN_START_VOLTAGE) {
+            this.page2.setVisibility(View.VISIBLE);
+            this.page3.setVisibility(View.GONE);
+            this.handler.sendEmptyMessageDelayed(0, 10000L);
+            return;
+        }
+        ToastUtils.showToast(getString(R.string.qdhce));
+    });
+
+    /** 「重试」：同样是最近 5 秒最高电压达标才允许重来 */
+    private final DbTask<Float> retryTask = new DbTask<>(BatteryFragment::maxVoltageLast5s, max -> {
+        if (!isAdded() || max == null) {
+            return;
+        }
+        if (max >= MIN_START_VOLTAGE) {
+            this.isInitDs = false;
+            this.page2.setVisibility(View.GONE);
+            this.page3.setVisibility(View.GONE);
+            this.isCheck = false;
+            return;
+        }
+        ToastUtils.showToast(getString(R.string.qdhce));
+    });
+
+    /** 10 秒检测结束时出结果（原来在 checkNumber 里，逻辑未变） */
+    private final DbTask<Float> checkTask = new DbTask<>(BatteryFragment::maxVoltageLast5s, max -> {
+        if (!isAdded() || max == null || !this.isCheck) {
+            return;
+        }
+        if (max > this.maxVoltage) {
+            this.maxVoltage = max;
+        }
+        this.page2.setVisibility(View.GONE);
+        this.page3.setVisibility(View.VISIBLE);
+        this.rechartProgress.setProgress((int) ((this.maxVoltage / 16.0f) * 100.0f));
+        this.rechartProgress.a(this.maxVoltage, true);
+        if (this.maxVoltage < 12.0f) {
+            this.rechartProgress.setLevel(StripeProgress.Type.WARNING);
+            this.tv_test_result.setText(getString(R.string.gscddyw) + this.maxVoltage + "v," + getString(R.string.dlpd));
+        } else {
+            this.rechartProgress.setLevel(StripeProgress.Type.NORMAL);
+            this.tv_test_result.setText(getString(R.string.gscddyw) + this.maxVoltage + "v," + getString(R.string.dyzc));
+        }
+        if (this.maxVoltage < MIN_START_VOLTAGE) {
+            ToastUtils.showToast(getString(R.string.qdhce));
+        }
+        this.tvTime.setText(getTime(new Date()));
+        this.isCheck = false;
+    });
 
     @Override // com.ifly.battery.base.BaseFragment
     public int getLayoutId() {
@@ -78,40 +151,13 @@ public class BatteryFragment extends BaseFragment {
         this.rootView.findViewById(R.id.btn_start_test).setOnClickListener(new View.OnClickListener() { // from class: com.ifly.battery.fragment.BatteryFragment.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                List find = DataSupport.where("time > ?", (System.currentTimeMillis() - 5000) + "").find(VoltPoint.class);
-                float f = 0.0f;
-                for (int i = 0; i < find.size(); i++) {
-                    if (((VoltPoint) find.get(i)).voltage > f) {
-                        f = ((VoltPoint) find.get(i)).voltage;
-                    }
-                }
-                if (f >= 13.5d) {
-                    BatteryFragment.this.page2.setVisibility(0);
-                    BatteryFragment.this.page3.setVisibility(8);
-                    BatteryFragment.this.handler.sendEmptyMessageDelayed(0, 10000L);
-                    return;
-                }
-                ToastUtils.showToast(BatteryFragment.this.getString(R.string.qdhce));
+                BatteryFragment.this.startTestTask.request();
             }
         });
         this.rootView.findViewById(R.id.btn_retry).setOnClickListener(new View.OnClickListener() { // from class: com.ifly.battery.fragment.BatteryFragment.2
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                List find = DataSupport.where("time > ?", (System.currentTimeMillis() - 5000) + "").find(VoltPoint.class);
-                float f = 0.0f;
-                for (int i = 0; i < find.size(); i++) {
-                    if (((VoltPoint) find.get(i)).voltage > f) {
-                        f = ((VoltPoint) find.get(i)).voltage;
-                    }
-                }
-                if (f >= 13.5d) {
-                    BatteryFragment.this.isInitDs = false;
-                    BatteryFragment.this.page2.setVisibility(8);
-                    BatteryFragment.this.page3.setVisibility(8);
-                    BatteryFragment.this.isCheck = false;
-                    return;
-                }
-                ToastUtils.showToast(BatteryFragment.this.getString(R.string.qdhce));
+                BatteryFragment.this.retryTask.request();
             }
         });
         this.rootView.findViewById(R.id.iv_info).setOnClickListener(new View.OnClickListener() { // from class: com.ifly.battery.fragment.BatteryFragment.3
@@ -177,31 +223,10 @@ public class BatteryFragment extends BaseFragment {
         this.animatorSet.cancel();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public synchronized void checkNumber() {
+    /** 10 秒计时到了：去后台查最近 5 秒的最高电压 */
+    private void checkNumber() {
         if (this.isCheck) {
-            List find = DataSupport.where("time > ?", (System.currentTimeMillis() - 5000) + "").find(VoltPoint.class);
-            for (int i = 0; i < find.size(); i++) {
-                if (((VoltPoint) find.get(i)).voltage > this.maxVoltage) {
-                    this.maxVoltage = ((VoltPoint) find.get(i)).voltage;
-                }
-            }
-            this.page2.setVisibility(8);
-            this.page3.setVisibility(0);
-            this.rechartProgress.setProgress((int) ((this.maxVoltage / 16.0f) * 100.0f));
-            this.rechartProgress.a(this.maxVoltage, true);
-            if (this.maxVoltage < 12.0f) {
-                this.rechartProgress.setLevel(StripeProgress.Type.WARNING);
-                this.tv_test_result.setText(getString(R.string.gscddyw) + this.maxVoltage + "v," + getString(R.string.dlpd));
-            } else {
-                this.rechartProgress.setLevel(StripeProgress.Type.NORMAL);
-                this.tv_test_result.setText(getString(R.string.gscddyw) + this.maxVoltage + "v," + getString(R.string.dyzc));
-            }
-            if (this.maxVoltage < 13.5d) {
-                ToastUtils.showToast(getString(R.string.qdhce));
-            }
-            this.tvTime.setText(getTime(new Date()));
-            this.isCheck = false;
+            this.checkTask.request();
         }
     }
 

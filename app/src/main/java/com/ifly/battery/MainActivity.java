@@ -48,6 +48,7 @@ import com.ifly.battery.fragment.HomeFragment;
 import com.ifly.battery.fragment.RecordFragment;
 import com.ifly.battery.ui.DeviceScanActivity;
 import com.ifly.battery.ui.SettingActivity;
+import com.ifly.battery.utils.DbExecutor;
 import com.ifly.battery.utils.LogUtils;
 import com.ifly.battery.utils.ScreenUtils;
 import com.ifly.battery.utils.SpUtils;
@@ -59,6 +60,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.Locale;
 import java.util.Random;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.litepal.crud.DataSupport;
 
 /* loaded from: classes.dex */
@@ -99,7 +101,8 @@ public class MainActivity extends BaseActivity {
                 voltPoint.time = System.currentTimeMillis();
                 voltPoint.voltage = Float.parseFloat(str);
                 voltPoint.source = SOURCE_SIM;
-                voltPoint.save();
+                // 先把 save 排进串行队列，再 post 事件：事件里各页面的查询排在 save 之后执行
+                DbExecutor.execute(() -> voltPoint.save());
                 EventBusUtils.postSticky(eventMessage);
                 MainActivity.this.handler.sendEmptyMessageDelayed(0, 600L);
                 return;
@@ -183,6 +186,9 @@ public class MainActivity extends BaseActivity {
         h.sendEmptyMessageDelayed(0, 0L);
         return 2;
     }
+
+    /** 清理任务一个进程只跑一次即可：删的是"7 天前"的数据，进程活着期间不会有新数据跨过这条线 */
+    private static final AtomicBoolean sPruned = new AtomicBoolean(false);
 
     private static void pruneVoltPoints() {
         DataSupport.deleteAll((Class<?>) VoltPoint.class, "time < ?", String.valueOf(System.currentTimeMillis() - 604800000));
@@ -316,7 +322,11 @@ public class MainActivity extends BaseActivity {
 
     @Override // com.ifly.battery.base.BaseActivity
     protected void initData() {
-        pruneVoltPoints();
+        // 删 7 天前的旧数据一次可能涉及几十万行，以前在主线程跑是启动卡顿的来源之一，
+        // 现在排到数据库线程（排在建索引之后）
+        if (sPruned.compareAndSet(false, true)) {
+            DbExecutor.execute(MainActivity::pruneVoltPoints);
+        }
         checkPermissions();
     }
 
@@ -607,7 +617,9 @@ public class MainActivity extends BaseActivity {
             voltPoint.time = System.currentTimeMillis();
             voltPoint.voltage = Float.parseFloat(format);
             voltPoint.source = currentSource();
-            voltPoint.save();
+            // 先把 save 排进串行队列，再 post 事件：事件里各页面的查询排在 save 之后执行，
+            // 一定查得到刚落的这一条。save 不再占主线程。
+            DbExecutor.execute(() -> voltPoint.save());
             EventBusUtils.post(eventMessage);
         }
     }

@@ -27,6 +27,7 @@ import com.ifly.battery.base.BaseFragment;
 import com.ifly.battery.bean.Record;
 import com.ifly.battery.ui.HistoryActivity;
 import com.ifly.battery.utils.CsvExporter;
+import com.ifly.battery.utils.DbTask;
 import com.ifly.battery.utils.ThreadPoolUtils;
 import com.ifly.battery.utils.TimeUtils;
 import java.util.ArrayList;
@@ -214,8 +215,12 @@ public class RecordFragment extends BaseFragment {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void loadData() {
-        this.list.clear();
         this.swipeRefreshLayout.setRefreshing(false);
+        this.loadTask.request();
+    }
+
+    /** 记录列表：后台查库，回主线程一次性替换（不要先清空再查，RecyclerView 会读到不存在的下标） */
+    private final DbTask<List<Record>> loadTask = new DbTask<>(() -> {
         List findAll = DataSupport.findAll(Record.class, new long[0]);
         Collections.sort(findAll, new Comparator<Record>() { // from class: com.ifly.battery.fragment.RecordFragment.2
             @Override // java.util.Comparator
@@ -235,7 +240,13 @@ public class RecordFragment extends BaseFragment {
                 ((Record) findAll.get(i)).setHasHeader(true);
             }
         }
-        this.list.addAll(findAll);
+        return findAll;
+    }, records -> {
+        if (!isAdded()) {
+            return;
+        }
+        this.list.clear();
+        this.list.addAll(records);
         this.adapter.notifyDataSetChanged();
-    }
+    });
 }

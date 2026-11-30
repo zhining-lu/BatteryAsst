@@ -7,6 +7,7 @@ import com.bigkoo.pickerview.listener.OnTimeSelectListener;
 import com.ifly.battery.R;
 import com.ifly.battery.base.BaseActivity;
 import com.ifly.battery.bean.VoltPoint;
+import com.ifly.battery.utils.DbTask;
 import com.ifly.battery.utils.Utils;
 import com.ifly.battery.view.HistoryGraphView;
 import java.text.ParseException;
@@ -83,13 +84,38 @@ public class HistoryActivity extends BaseActivity {
         return R.layout.activity_history;
     }
 
+    /** 某一小时的曲线数据：带上所属小时，快速连点「前/后一小时」时不会装错小时 */
+    private static final class HourData {
+        long hour;
+        List<Object[]> buckets;
+    }
+
+    /** 要查的小时：主线程写入，数据库线程读取（见 hourTask） */
+    private long pendingHour;
+
+    /** 一次要读一整小时（约 7200 行），以前在主线程查，现在后台查完回主线程画 */
+    private final DbTask<HourData> hourTask = new DbTask<>(() -> {
+        HourData data = new HourData();
+        data.hour = this.pendingHour;
+        data.buckets = buildBuckets(DataSupport.where("time >= ? and time < ?",
+                String.valueOf(data.hour), String.valueOf(3600000 + data.hour))
+                .order("time asc").find(VoltPoint.class), data.hour);
+        return data;
+    }, data -> {
+        if (isFinishing() || isDestroyed() || data.hour != this.hourStart) {
+            return;
+        }
+        this.graphView.setData(data.buckets, data.hour);
+    });
+
     public void gotoHour(long j) {
         this.hourStart = j;
         this.tvStart.setText(new SimpleDateFormat(Utils.DAYFORMAT, Locale.getDefault()).format(new Date(j)));
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("HH:mm", Locale.getDefault());
         this.tvEnd.setText(simpleDateFormat.format(new Date(j)) + " - " + simpleDateFormat.format(new Date(j + 3600000)));
         this.graphView.setXLabels(buildLabels(j));
-        this.graphView.setData(buildBuckets(DataSupport.where("time >= ? and time < ?", String.valueOf(j), String.valueOf(3600000 + j)).order("time asc").find(VoltPoint.class), j), j);
+        this.pendingHour = j;
+        this.hourTask.request();
     }
 
     @Override // com.ifly.battery.base.BaseActivity

@@ -1,7 +1,6 @@
 package com.ifly.battery.fragment;
 
 import android.content.Intent;
-import android.graphics.PointF;
 import android.view.View;
 import android.widget.TextView;
 import com.ifly.battery.R;
@@ -9,23 +8,65 @@ import com.ifly.battery.base.BaseFragment;
 import com.ifly.battery.bean.VoltPoint;
 import com.ifly.battery.event.EventMessage;
 import com.ifly.battery.ui.TestActivity;
+import com.ifly.battery.utils.DbTask;
 import com.ifly.battery.view.StripeProgress;
 import com.ifly.battery.view.VoltChart;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import org.litepal.crud.DataSupport;
 
 /* loaded from: classes.dex */
 public class CarFragment extends BaseFragment {
-    private VoltChart bmChart;
-    int minIndex = 0;
-    private int status;
     private StripeProgress stripProgress;
+    private int status;
     private TextView tvStatus;
     private TextView tv_test_state;
     private TextView tv_test_time;
+    private VoltChart bmChart;
+    /** 曲线窗口起点：主线程写入，数据库线程读取（见 curveTask） */
+    private long windowStart;
+
+    /**
+     * 起动机检测：最近 1 分钟里是否出现过低于起始值的压降。
+     * 结果 Float = 压降到的最低电压；null = 没有压降，或最近 1 分钟没有数据。
+     * <p>
+     * 原来每条数据在主线程查 2 次库：10 秒窗口那次算出的最大/最小值根本没人用，已去掉；
+     * 原包 find2.get(0) 在没有数据时会越界（被 EventBus 吞掉只刷错误日志），这里直接返回 null。
+     */
+    private final DbTask<Float> crankTask = new DbTask<>(() -> {
+        List<VoltPoint> lastMinute = DataSupport
+                .where("time > ?", (System.currentTimeMillis() - 60000) + "")
+                .find(VoltPoint.class);
+        if (lastMinute.isEmpty()) {
+            return null;
+        }
+        float min = lastMinute.get(0).voltage;
+        boolean dipped = false;
+        for (int i = 0; i < lastMinute.size(); i++) {
+            float voltage = lastMinute.get(i).voltage;
+            if (voltage < min) {
+                min = voltage;
+                dipped = true;
+            }
+        }
+        return dipped ? Float.valueOf(min) : null;
+    }, min -> {
+        if (isAdded() && min != null) {
+            showCrank(min);
+        }
+    });
+
+    /** 曲线窗口内的点：后台查库，回主线程画 */
+    private final DbTask<List<VoltPoint>> curveTask = new DbTask<>(() -> DataSupport
+            .where("time > ?", String.valueOf(this.windowStart))
+            .order("time asc")
+            .find(VoltPoint.class), points -> {
+        if (isAdded()) {
+            // X 坐标由 VoltCurve 按 (time - startTime) 换算（起点沿用 setStartTime 维护的窗口）
+            this.bmChart.setList(points, 0L, 1000L);
+        }
+    });
 
     @Override // com.ifly.battery.base.BaseFragment
     public int getLayoutId() {
@@ -64,66 +105,24 @@ public class CarFragment extends BaseFragment {
     public void onEventBus(EventMessage eventMessage) {
         super.onEventBus(eventMessage);
         if (eventMessage.getCode() != 103 && eventMessage.getCode() == 102) {
-            checkNumber();
+            this.crankTask.request();
             setValues();
         }
     }
 
-    private synchronized void checkNumber() {
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - 5000;
-        List find = DataSupport.where("time > ?", (currentTimeMillis - 10000) + "").find(VoltPoint.class);
-        ((SimpleDateFormat) SimpleDateFormat.getInstance()).applyPattern("HH:mm");
-        float f = 0.0f;
-        float f2 = 18.0f;
-        for (int i = 0; i < find.size(); i++) {
-            if (((VoltPoint) find.get(i)).time < j) {
-                if (((VoltPoint) find.get(i)).voltage > f) {
-                    f = ((VoltPoint) find.get(i)).voltage;
-                }
-                if (((VoltPoint) find.get(i)).voltage < f2) {
-                    f2 = ((VoltPoint) find.get(i)).voltage;
-                }
-            }
-        }
-        List find2 = DataSupport.where("time > ?", (currentTimeMillis - 60000) + "").find(VoltPoint.class);
-        float f3 = ((VoltPoint) find2.get(0)).voltage;
-        boolean z = false;
-        for (int i2 = 0; i2 < find2.size(); i2++) {
-            if (((VoltPoint) find2.get(i2)).voltage < f3) {
-                f3 = ((VoltPoint) find2.get(i2)).voltage;
-                this.minIndex = i2;
-                z = true;
-            }
-        }
-        if (z) {
-            this.stripProgress.setProgress((int) ((f3 / 15.0f) * 100.0f));
-            this.stripProgress.a(f3, true);
-            this.tv_test_time.setText(getTime(new Date()));
-            if (f3 < 9.5d) {
-                this.stripProgress.setLevel(StripeProgress.Type.WARNING);
-                this.tv_test_state.setText(getString(R.string.dlpd));
-                this.tvStatus.setText(getString(R.string.crank_volt) + f3 + "v," + getString(R.string.dlpd));
-            } else {
-                this.stripProgress.setLevel(StripeProgress.Type.NORMAL);
-                this.tv_test_state.setText(getString(R.string.dyzc));
-                this.tvStatus.setText(getString(R.string.crank_volt) + f3 + "v," + getString(R.string.dyzc));
-            }
-            ArrayList arrayList = new ArrayList();
-            int i3 = this.minIndex;
-            if (i3 + 5 > find2.size()) {
-                i3 = find2.size() - 5;
-            }
-            for (int i4 = i3; i4 < i3 + 5; i4++) {
-                try {
-                    PointF pointF = new PointF();
-                    pointF.x = i4 - i3;
-                    pointF.y = ((VoltPoint) find2.get(i4)).voltage;
-                    arrayList.add(pointF);
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            }
+    /** 检测到压降：更新起动机检测结果（原来在 checkNumber 尾部，逻辑未变） */
+    private void showCrank(float min) {
+        this.stripProgress.setProgress((int) ((min / 15.0f) * 100.0f));
+        this.stripProgress.a(min, true);
+        this.tv_test_time.setText(getTime(new Date()));
+        if (min < 9.5d) {
+            this.stripProgress.setLevel(StripeProgress.Type.WARNING);
+            this.tv_test_state.setText(getString(R.string.dlpd));
+            this.tvStatus.setText(getString(R.string.crank_volt) + min + "v," + getString(R.string.dlpd));
+        } else {
+            this.stripProgress.setLevel(StripeProgress.Type.NORMAL);
+            this.tv_test_state.setText(getString(R.string.dyzc));
+            this.tvStatus.setText(getString(R.string.crank_volt) + min + "v," + getString(R.string.dyzc));
         }
     }
 
@@ -138,10 +137,8 @@ public class CarFragment extends BaseFragment {
         if (startTime != this.bmChart.getStartTime()) {
             this.bmChart.setStartTime(startTime);
         }
-        List<VoltPoint> find = DataSupport.where("time > ?", String.valueOf(startTime))
-                .order("time asc").find(VoltPoint.class);
-        // X 坐标由 VoltCurve 按 (time - startTime) 换算（起点沿用 setStartTime 维护的窗口）
-        this.bmChart.setList(find, 0L, 1000L);
+        this.windowStart = startTime;
+        this.curveTask.request();
     }
 
     private String getTime(Date date) {
