@@ -80,4 +80,8 @@
     <string name="xhsj">Час адключэння:</string>
     <string name="xssj">Час у шляху:</string>
     <string name="yjfk">Пазнаёмцеся з водгукамі</string>
+    <string name="clear_data">Ачысціць даныя</string>
+    <string name="clear_data_confirm">Выдаліць усе даныя вымярэння? Гэта дзеянне нельга адмяніць.</string>
+    <string name="clear_data_done">Даныя ачышчаны</string>
+    <string name="confirm">OK</string>
 </resources>

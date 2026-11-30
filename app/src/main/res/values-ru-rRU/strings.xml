@@ -69,4 +69,8 @@
     <string name="xhsj">Свободное время:</string>
     <string name="xssj">Время в пути:</string>
     <string name="yjfk">обратная связь встречи </string>
+    <string name="clear_data">Очистить данные</string>
+    <string name="clear_data_confirm">Действительно удалить все данные измерений? Это действие необратимо.</string>
+    <string name="clear_data_done">Данные очищены</string>
+    <string name="confirm">ОК</string>
 </resources>

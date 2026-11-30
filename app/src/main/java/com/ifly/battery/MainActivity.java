@@ -60,8 +60,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.Locale;
 import java.util.Random;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.litepal.crud.DataSupport;
 
 /* loaded from: classes.dex */
 public class MainActivity extends BaseActivity {
@@ -185,13 +183,6 @@ public class MainActivity extends BaseActivity {
         }
         h.sendEmptyMessageDelayed(0, 0L);
         return 2;
-    }
-
-    /** 清理任务一个进程只跑一次即可：删的是"7 天前"的数据，进程活着期间不会有新数据跨过这条线 */
-    private static final AtomicBoolean sPruned = new AtomicBoolean(false);
-
-    private static void pruneVoltPoints() {
-        DataSupport.deleteAll((Class<?>) VoltPoint.class, "time < ?", String.valueOf(System.currentTimeMillis() - 604800000));
     }
 
     @Override // com.ifly.battery.base.BaseActivity
@@ -324,11 +315,7 @@ public class MainActivity extends BaseActivity {
 
     @Override // com.ifly.battery.base.BaseActivity
     protected void initData() {
-        // 删 7 天前的旧数据一次可能涉及几十万行，以前在主线程跑是启动卡顿的来源之一，
-        // 现在排到数据库线程（排在建索引之后）
-        if (sPruned.compareAndSet(false, true)) {
-            DbExecutor.execute(MainActivity::pruneVoltPoints);
-        }
+        // 不再启动时自动删 7 天前数据，改为设置页"清理数据"按钮手动触发
         checkPermissions();
     }
 

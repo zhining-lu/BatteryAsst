@@ -80,4 +80,8 @@ La tensione di uscita del motore è troppo alta. Poiché la maggior parte dei mo
     <string name="xhsj">Ora di spegnimento:</string>
     <string name="xssj">Tempo di viaggio:</string>
     <string name="yjfk">Commenti</string>
+    <string name="clear_data">Cancella dati</string>
+    <string name="clear_data_confirm">Eliminare tutti i dati di rilevamento? L\'operazione non può essere annullata.</string>
+    <string name="clear_data_done">Dati cancellati</string>
+    <string name="confirm">OK</string>
 </resources>

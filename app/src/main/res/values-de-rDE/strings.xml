@@ -69,4 +69,8 @@
     <string name="xhsj">Ausschalten Zeit:</string>
     <string name="xssj">Die Fahrzeit:</string>
     <string name="yjfk">Feedback</string>
+    <string name="clear_data">Daten löschen</string>
+    <string name="clear_data_confirm">Alle Messdaten löschen? Dieser Vorgang kann nicht rückgängig gemacht werden.</string>
+    <string name="clear_data_done">Daten gelöscht</string>
+    <string name="confirm">OK</string>
 </resources>

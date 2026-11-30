@@ -109,4 +109,8 @@ A tensão de saída do motor é muito alta. Como a maioria dos motores dos carro
     <string name="xhsj">Ora di spegnimento:</string>
     <string name="xssj">Tempo di viaggio:</string>
     <string name="yjfk">Ricevi feedback</string>
+    <string name="clear_data">Limpar dados</string>
+    <string name="clear_data_confirm">Excluir todos os dados de detecção? Esta ação não pode ser desfeita.</string>
+    <string name="clear_data_done">Dados limpos</string>
+    <string name="confirm">OK</string>
 </resources>

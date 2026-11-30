@@ -80,4 +80,8 @@ La tension de sortie du moteur est trop élevée. Étant donné que la plupart d
     <string name="xhsj">"Heure d'arrêt:"</string>
     <string name="xssj">Temps de trajet:</string>
     <string name="yjfk">Retour</string>
+    <string name="clear_data">Effacer les données</string>
+    <string name="clear_data_confirm">Supprimer toutes les données de détection ? Cette action est irréversible.</string>
+    <string name="clear_data_done">Données effacées</string>
+    <string name="confirm">OK</string>
 </resources>

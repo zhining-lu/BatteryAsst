@@ -80,4 +80,8 @@ Napięcie wyjściowe silnika jest zbyt wysokie.Ponieważ większość silników 
     <string name="xhsj">Czas wyłączenia:</string>
     <string name="xssj">Czas podróży:</string>
     <string name="yjfk">Opinia</string>
+    <string name="clear_data">Wyczyść dane</string>
+    <string name="clear_data_confirm">Czy na pewno wyczyścić wszystkie dane pomiarów? Tej operacji nie można cofnąć.</string>
+    <string name="clear_data_done">Dane wyczyszczone</string>
+    <string name="confirm">OK</string>
 </resources>

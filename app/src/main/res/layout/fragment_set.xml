@@ -191,6 +191,23 @@
                     android:drawablePadding="4dp"
                     android:text="@string/connect_fail" />
             </LinearLayout>
+
+            <View style="@style/UiDivider" />
+
+            <LinearLayout
+                android:id="@+id/cl_clear_data"
+                style="@style/UiRow.H">
+
+                <TextView
+                    style="@style/UiRow.Label"
+                    android:text="@string/clear_data" />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
         </LinearLayout>
 
         <!-- 关于 -->
