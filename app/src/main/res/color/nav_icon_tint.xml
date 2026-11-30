@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 底部导航：选中薄荷绿，未选中弱灰 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true" android:color="@color/ui_accent" />
+    <item android:state_checked="true" android:color="@color/ui_accent" />
+    <item android:color="@color/ui_text_3" />
+</selector>

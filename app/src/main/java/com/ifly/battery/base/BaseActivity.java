@@ -113,7 +113,7 @@ public abstract class BaseActivity extends AppCompatActivity {
         toolbar.setTitle("");
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setDisplayShowTitleEnabled(false);
-        toolbar.setNavigationIcon(R.drawable.nav_left);
+        toolbar.setNavigationIcon(R.drawable.ic_back);
         toolbar.setNavigationOnClickListener(new View.OnClickListener() { // from class: com.ifly.battery.base.-$$Lambda$BaseActivity$vjz9PNcUEjWrry_5A4hmdIH3Ke4
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {

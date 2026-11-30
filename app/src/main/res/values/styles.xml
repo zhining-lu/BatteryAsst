@@ -16,10 +16,30 @@
         <item name="android:windowEnterAnimation">@anim/mtrl_bottom_sheet_slide_in</item>
         <item name="android:windowExitAnimation">@anim/mtrl_bottom_sheet_slide_out</item>
     </style>
-    <style name="AppTheme" parent="@style/Theme.MaterialComponents.Light.NoActionBar">
-        <item name="colorAccent">@color/colorAccent</item>
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+    <!-- 深色科技风主题：页面/卡片/文字颜色都指向 ui_colors.xml 的语义色 -->
+    <style name="AppTheme" parent="@style/Theme.MaterialComponents.NoActionBar">
+        <item name="colorAccent">@color/ui_accent</item>
+        <item name="colorPrimary">@color/ui_accent</item>
+        <item name="colorPrimaryDark">@color/ui_bg</item>
+        <item name="colorOnPrimary">@color/ui_on_accent</item>
+        <item name="colorSecondary">@color/ui_blue</item>
+        <item name="colorSurface">@color/ui_surface</item>
+        <item name="colorOnSurface">@color/ui_text</item>
+        <item name="android:colorBackground">@color/ui_bg</item>
+        <item name="android:windowBackground">@color/ui_bg</item>
+        <item name="android:statusBarColor">@color/ui_bg</item>
+        <item name="android:navigationBarColor">@color/ui_bg_top</item>
+        <item name="android:textColorPrimary">@color/ui_text</item>
+        <item name="android:textColorSecondary">@color/ui_text_2</item>
+        <item name="android:textColorHint">@color/ui_text_3</item>
+        <item name="materialButtonStyle">@style/UiButton.Secondary</item>
+        <item name="bottomNavigationStyle">@style/UiBottomNav</item>
+        <item name="android:listViewStyle">@style/UiListView</item>
+    </style>
+    <style name="UiListView" parent="Widget.AppCompat.ListView">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:divider">@color/ui_divider</item>
+        <item name="android:dividerHeight">1dp</item>
     </style>
     <style name="AutoMatch">
         <item name="android:layout_width">0.0dip</item>

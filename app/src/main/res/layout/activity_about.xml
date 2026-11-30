@@ -1,15 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="vertical" android:background="@color/color_353235" android:layout_width="fill_parent" android:layout_height="fill_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+<!-- 关于 / 安装说明 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/ui_bg_screen"
+    android:orientation="vertical">
+
     <include layout="@layout/view_head" />
-    <TextView android:textSize="@dimen/sp_16" android:textColor="@color/white" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_16" android:text="Battery TEST" android:layout_marginStart="@dimen/dp_16" android:layout_marginEnd="@dimen/dp_16" />
-    <TextView android:textSize="@dimen/sp_16" android:textColor="@color/white" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_16" android:text="@string/de_1" android:layout_marginStart="@dimen/dp_16" android:layout_marginEnd="@dimen/dp_16" />
-    <TextView android:textSize="@dimen/sp_16" android:textColor="@color/white" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_16" android:text="@string/de_2" android:layout_marginStart="@dimen/dp_16" android:layout_marginEnd="@dimen/dp_16" />
-    <TextView android:textSize="@dimen/sp_16" android:textColor="@color/white" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_16" android:text="@string/de_3" android:layout_marginStart="@dimen/dp_16" android:layout_marginEnd="@dimen/dp_16" />
-    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_16" android:layout_marginStart="@dimen/dp_16" android:layout_marginEnd="@dimen/dp_16">
-        <ImageView android:layout_width="@dimen/dp_44" android:layout_height="106.0dip" android:src="@drawable/red" android:layout_marginStart="@dimen/dp_16" app:layout_constraintBottom_toTopOf="@id/iv_about" app:layout_constraintStart_toStartOf="@id/iv_about" />
-        <ImageView android:layout_width="@dimen/dp_44" android:layout_height="106.0dip" android:src="@drawable/gray" android:layout_marginEnd="@dimen/dp_16" app:layout_constraintBottom_toTopOf="@id/iv_about" app:layout_constraintEnd_toEndOf="@id/iv_about" />
-        <ImageView android:id="@id/iv_about" android:layout_width="220.0dip" android:layout_height="174.0dip" android:src="@drawable/about_icon" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
-        <ImageView android:layout_width="105.0dip" android:layout_height="@dimen/dp_46" android:layout_marginBottom="@dimen/dp_40" android:src="@drawable/vage" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <ImageView
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_marginTop="8dp"
+                android:contentDescription="@null"
+                android:src="@drawable/icon" />
+
+            <TextView
+                style="@style/UiTv.Title"
+                android:layout_marginTop="12dp"
+                android:text="@string/app_name" />
+
+            <!-- 安装步骤 -->
+            <LinearLayout
+                style="@style/UiCard.V"
+                android:layout_marginTop="16dp">
+
+                <TextView
+                    style="@style/UiTv.Body"
+                    android:drawablePadding="10dp"
+                    android:gravity="center_vertical"
+                    android:text="@string/de_1"
+                    android:textColor="@color/ui_text" />
+
+                <TextView
+                    style="@style/UiTv.Body"
+                    android:layout_marginTop="10dp"
+                    android:drawablePadding="10dp"
+                    android:gravity="center_vertical"
+                    android:text="@string/de_2"
+                    android:textColor="@color/ui_text" />
+
+                <TextView
+                    style="@style/UiTv.Body"
+                    android:layout_marginTop="10dp"
+                    android:drawablePadding="10dp"
+                    android:gravity="center_vertical"
+                    android:text="@string/de_3"
+                    android:textColor="@color/ui_text" />
+            </LinearLayout>
+
+            <!-- 接线示意图 -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                style="@style/UiCard"
+                android:layout_marginTop="12dp">
+
+                <ImageView
+                    android:layout_width="@dimen/dp_44"
+                    android:layout_height="106dp"
+                    android:layout_marginStart="16dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/red"
+                    app:layout_constraintBottom_toTopOf="@id/iv_about"
+                    app:layout_constraintStart_toStartOf="@id/iv_about" />
+
+                <ImageView
+                    android:layout_width="@dimen/dp_44"
+                    android:layout_height="106dp"
+                    android:layout_marginEnd="16dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/gray"
+                    app:layout_constraintBottom_toTopOf="@id/iv_about"
+                    app:layout_constraintEnd_toEndOf="@id/iv_about" />
+
+                <ImageView
+                    android:id="@id/iv_about"
+                    android:layout_width="220dp"
+                    android:layout_height="174dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/about_icon"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <ImageView
+                    android:layout_width="105dp"
+                    android:layout_height="46dp"
+                    android:layout_marginBottom="40dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/vage"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
+    </ScrollView>
 </LinearLayout>

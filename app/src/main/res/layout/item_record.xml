@@ -1,8 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:background="@color/color_353235" android:layout_width="fill_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <TextView android:textSize="16.0sp" android:textColor="@color/white" android:gravity="center_vertical" android:id="@id/tvDate" android:background="#ffee6126" android:layout_width="fill_parent" android:layout_height="@dimen/dp_40" android:text="熄火时间:13:15" android:paddingStart="@dimen/dp_20" app:layout_constraintTop_toTopOf="parent" />
-    <TextView android:textSize="16.0sp" android:textColor="@color/white" android:id="@id/tvEnd" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_8" android:text="熄火时间:13:15" android:layout_marginStart="@dimen/dp_20" android:layout_marginEnd="@dimen/dp_20" app:layout_constraintTop_toBottomOf="@id/tvDate" />
-    <TextView android:textSize="16.0sp" android:textColor="@color/white" android:id="@id/tvStart" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_4" android:text="启动时间:13:15" android:layout_marginStart="@dimen/dp_20" android:layout_marginEnd="@dimen/dp_20" app:layout_constraintTop_toBottomOf="@id/tvEnd" />
-    <TextView android:textSize="16.0sp" android:textColor="@color/white" android:id="@id/tvDrive" android:paddingBottom="@dimen/dp_20" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_4" android:text="行驶时间:13:15" android:layout_marginStart="@dimen/dp_20" android:layout_marginEnd="@dimen/dp_20" app:layout_constraintTop_toBottomOf="@id/tvStart" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+<!-- 记录条目：日期小标题（有则显示）+ 启动/熄火时间 + 行驶时长 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="6dp"
+    android:layout_marginBottom="6dp"
+    android:background="@drawable/ui_bg_card"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@id/tvDate"
+        style="@style/UiTv.Label"
+        android:layout_width="match_parent"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/ui_accent" />
+
+    <TextView
+        android:id="@id/tvStart"
+        style="@style/UiTv.Body"
+        android:layout_marginTop="6dp"
+        android:textColor="@color/ui_text" />
+
+    <TextView
+        android:id="@id/tvEnd"
+        style="@style/UiTv.Body"
+        android:layout_marginTop="4dp" />
+
+    <TextView
+        android:id="@id/tvDrive"
+        style="@style/UiTv.Caption"
+        android:layout_marginTop="6dp" />
+</LinearLayout>

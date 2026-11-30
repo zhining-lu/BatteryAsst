@@ -1,7 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.appcompat.widget.Toolbar android:id="@id/toolbar" android:background="@color/color_353235" android:layout_width="fill_parent" android:layout_height="@dimen/dp_54" app:contentInsetStart="0.0dip"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <TextView android:textSize="@dimen/sp_18" android:textColor="@color/white" android:ellipsize="end" android:layout_gravity="center" android:id="@id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="220.0dip" android:maxLines="1" />
-    <ImageView android:layout_gravity="right" android:id="@id/iv_right" android:padding="@dimen/dp_10" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/dp_6" />
-    <TextView android:textSize="@dimen/sp_14" android:textColor="@color/color_333333" android:layout_gravity="right" android:id="@id/tv_right" android:padding="@dimen/dp_10" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/dp_6" android:text="确定" />
+<!-- 二级页面通用标题栏：返回箭头（BaseActivity 注入）/ 居中标题 / 右侧操作 -->
+<androidx.appcompat.widget.Toolbar xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@id/toolbar"
+    android:layout_width="match_parent"
+    android:layout_height="56dp"
+    android:background="@color/ui_bg_top"
+    android:paddingEnd="8dp"
+    app:contentInsetStart="0dp">
+
+    <TextView
+        android:id="@id/tv_title"
+        style="@style/UiTv.Title"
+        android:layout_gravity="center"
+        android:ellipsize="end"
+        android:maxWidth="220dp"
+        android:maxLines="1" />
+
+    <ImageView
+        android:id="@id/iv_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_marginEnd="6dp"
+        android:padding="8dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@id/tv_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_marginEnd="6dp"
+        android:fontFamily="sans-serif-medium"
+        android:padding="10dp"
+        android:text="确定"
+        android:textColor="@color/ui_accent"
+        android:textSize="14sp"
+        android:visibility="gone" />
 </androidx.appcompat.widget.Toolbar>

@@ -44,7 +44,8 @@ public class VoltChartBg extends View {
 
     private void a(Context context) {
         this.f = 6;
-        int color = context.getResources().getColor(R.color.white);
+        // 网格线：弱化的深色线；刻度文字：次级文字色（原来是纯白，太抢眼）
+        int color = context.getResources().getColor(R.color.ui_chart_grid);
         float dp2px = ScreenUtils.dp2px(context, 10.0f);
         Paint paint = new Paint(1);
         this.i = paint;
@@ -53,7 +54,7 @@ public class VoltChartBg extends View {
         this.i.setStrokeWidth(1.0f);
         Paint paint2 = new Paint(1);
         this.h = paint2;
-        paint2.setColor(-1);
+        paint2.setColor(context.getResources().getColor(R.color.ui_text_2));
         this.h.setTextAlign(Paint.Align.CENTER);
         this.h.setTextSize(dp2px);
         this.b = ScreenUtils.dp2px(context, 300.0f);

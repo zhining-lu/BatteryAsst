@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  深色科技风设计系统的语义化颜色。
+  布局和自定义 View 里一律引用这里的名字，不要再写 #色值，
+  以后换主题只改这一个文件。
+-->
+<resources>
+    <!-- 层级背景：页面 → 顶部渐变 → 卡片 → 卡片内嵌 → 输入框/开关轨道 -->
+    <color name="ui_bg">#FF0E1116</color>
+    <color name="ui_bg_top">#FF151C25</color>
+    <color name="ui_surface">#FF1A2029</color>
+    <color name="ui_surface_2">#FF232B36</color>
+    <color name="ui_surface_3">#FF2E3846</color>
+
+    <!-- 线条 -->
+    <color name="ui_stroke">#FF2A3340</color>
+    <color name="ui_divider">#FF20262F</color>
+
+    <!-- 文字：主 → 次 → 弱 -->
+    <color name="ui_text">#FFEEF2F6</color>
+    <color name="ui_text_2">#FF9AA6B5</color>
+    <color name="ui_text_3">#FF647083</color>
+
+    <!-- 强调色（电光薄荷绿）：曲线、正常状态、主按钮 -->
+    <color name="ui_accent">#FF2FE3A8</color>
+    <color name="ui_on_accent">#FF062A20</color>
+    <color name="ui_accent_40">#662FE3A8</color>
+    <color name="ui_accent_18">#2E2FE3A8</color>
+
+    <!-- 电光蓝：充电中 -->
+    <color name="ui_blue">#FF3AA0FF</color>
+    <color name="ui_blue_18">#2E3AA0FF</color>
+
+    <!-- 琥珀：警告 / 电压异常 -->
+    <color name="ui_warn">#FFFFB547</color>
+    <color name="ui_warn_18">#2EFFB547</color>
+
+    <!-- 红：危险 / 低压 -->
+    <color name="ui_danger">#FFFF5A6B</color>
+    <color name="ui_danger_18">#2EFF5A6B</color>
+
+    <!-- 图表 -->
+    <color name="ui_chart_grid">#FF263040</color>
+    <color name="ui_chart_curve">#FF2FE3A8</color>
+
+    <!-- 遮罩 / 弹层 -->
+    <color name="ui_overlay">#F21A2029</color>
+</resources>

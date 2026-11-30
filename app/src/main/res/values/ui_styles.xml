@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  深色科技风设计系统：文字层级 / 卡片 / 行 / 按钮 / 胶囊 / 底部导航。
+  颜色全部引用 ui_colors.xml 里的语义色。
+-->
+<resources>
+    <!-- ============ 文字外观 ============ -->
+    <style name="TextAppearance.Ui.Display" parent="">
+        <item name="android:textSize">56sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/ui_text</item>
+    </style>
+    <style name="TextAppearance.Ui.Title" parent="">
+        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/ui_text</item>
+    </style>
+    <style name="TextAppearance.Ui.Subtitle" parent="">
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/ui_text</item>
+    </style>
+    <style name="TextAppearance.Ui.Stat" parent="">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/ui_text</item>
+    </style>
+    <style name="TextAppearance.Ui.Body" parent="">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/ui_text_2</item>
+    </style>
+    <style name="TextAppearance.Ui.Caption" parent="">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/ui_text_2</item>
+    </style>
+    <style name="TextAppearance.Ui.Label" parent="">
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.06</item>
+        <item name="android:textColor">@color/ui_text_3</item>
+    </style>
+
+    <!-- ============ TextView 样式（宽高自适应） ============ -->
+    <style name="UiTv">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+    <style name="UiTv.Title" parent="UiTv">
+        <item name="android:textAppearance">@style/TextAppearance.Ui.Title</item>
+    </style>
+    <style name="UiTv.Subtitle" parent="UiTv">
+        <item name="android:textAppearance">@style/TextAppearance.Ui.Subtitle</item>
+    </style>
+    <style name="UiTv.Stat" parent="UiTv">
+        <item name="android:textAppearance">@style/TextAppearance.Ui.Stat</item>
+    </style>
+    <style name="UiTv.Body" parent="UiTv">
+        <item name="android:textAppearance">@style/TextAppearance.Ui.Body</item>
+    </style>
+    <style name="UiTv.Caption" parent="UiTv">
+        <item name="android:textAppearance">@style/TextAppearance.Ui.Caption</item>
+    </style>
+    <style name="UiTv.Label" parent="UiTv">
+        <item name="android:textAppearance">@style/TextAppearance.Ui.Label</item>
+    </style>
+    <!-- 设置行右侧的当前值 -->
+    <style name="UiTv.Value" parent="UiTv">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/ui_text_2</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <!-- ============ 卡片 ============ -->
+    <style name="UiCard">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/ui_bg_card</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:clipToOutline">true</item>
+    </style>
+    <style name="UiCard.V" parent="UiCard">
+        <item name="android:orientation">vertical</item>
+    </style>
+    <style name="UiCard.NoPad" parent="UiCard">
+        <item name="android:padding">0dp</item>
+    </style>
+    <style name="UiCard.NoPad.V" parent="UiCard.NoPad">
+        <item name="android:orientation">vertical</item>
+    </style>
+    <!-- 卡片标题行：标题在左，操作按钮在右 -->
+    <style name="UiCardHeader">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+    <style name="UiCardHeader.Title" parent="UiTv.Title">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+    </style>
+
+    <!-- ============ 列表行（56dp，点按水波纹） ============ -->
+    <style name="UiRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:background">@drawable/ui_bg_row</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+    </style>
+    <style name="UiRow.H" parent="UiRow">
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+    <style name="UiRow.Label" parent="UiTv">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/ui_text</item>
+    </style>
+    <style name="UiRow.Sub" parent="UiTv">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/ui_text_2</item>
+    </style>
+    <!-- 行内分隔线（在 UiRow 下面紧贴着放一条） -->
+    <style name="UiDivider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:layout_marginStart">16dp</item>
+        <item name="android:layout_marginEnd">16dp</item>
+        <item name="android:background">@color/ui_divider</item>
+    </style>
+    <!-- 分组小标题（卡片外面） -->
+    <style name="UiSection" parent="UiTv.Label">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:paddingTop">18dp</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+
+    <!-- ============ 按钮 ============ -->
+    <style name="UiButton" parent="Widget.MaterialComponents.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:elevation">0dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="rippleColor">@color/ui_accent_18</item>
+    </style>
+    <style name="UiButton.Primary" parent="UiButton">
+        <item name="backgroundTint">@color/ui_accent</item>
+        <item name="android:textColor">@color/ui_on_accent</item>
+    </style>
+    <style name="UiButton.Secondary" parent="UiButton">
+        <item name="backgroundTint">@color/ui_surface_2</item>
+        <item name="strokeColor">@color/ui_stroke</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/ui_text</item>
+    </style>
+    <style name="UiButton.Ghost" parent="UiButton">
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="android:textColor">@color/ui_accent</item>
+    </style>
+    <!-- 工具栏里的圆形图标按钮 -->
+    <style name="UiIconButton" parent="">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:background">@drawable/ui_bg_icon_button</item>
+        <item name="android:padding">8dp</item>
+        <item name="android:scaleType">centerInside</item>
+    </style>
+
+    <!-- ============ 胶囊（状态标签） ============ -->
+    <style name="UiChip">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">32dp</item>
+        <item name="android:minWidth">88dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/ui_text_2</item>
+        <item name="android:background">@drawable/ui_bg_chip_neutral</item>
+    </style>
+    <!-- 右上角的小统计胶囊（电量 xx%） -->
+    <style name="UiPill">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">28dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/ui_accent</item>
+        <item name="android:background">@drawable/ui_bg_pill_accent</item>
+    </style>
+
+    <!-- ============ 底部导航 ============ -->
+    <style name="UiBottomNav" parent="Widget.MaterialComponents.BottomNavigationView">
+        <item name="android:background">@color/ui_bg_top</item>
+        <item name="itemIconTint">@color/nav_icon_tint</item>
+        <item name="itemTextColor">@color/nav_text_tint</item>
+        <item name="itemHorizontalTranslationEnabled">false</item>
+        <item name="itemIconSize">24dp</item>
+    </style>
+</resources>

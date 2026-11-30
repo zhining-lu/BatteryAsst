@@ -3,6 +3,7 @@ package com.ifly.battery.fragment;
 import android.content.Intent;
 import android.view.View;
 import android.widget.TextView;
+import androidx.core.content.ContextCompat;
 import com.ifly.battery.R;
 import com.ifly.battery.base.BaseFragment;
 import com.ifly.battery.bean.VoltPoint;
@@ -119,11 +120,22 @@ public class CarFragment extends BaseFragment {
             this.stripProgress.setLevel(StripeProgress.Type.WARNING);
             this.tv_test_state.setText(getString(R.string.dlpd));
             this.tvStatus.setText(getString(R.string.crank_volt) + min + "v," + getString(R.string.dlpd));
+            setChip(R.drawable.ui_bg_chip_warn, R.color.ui_warn);
         } else {
             this.stripProgress.setLevel(StripeProgress.Type.NORMAL);
             this.tv_test_state.setText(getString(R.string.dyzc));
             this.tvStatus.setText(getString(R.string.crank_volt) + min + "v," + getString(R.string.dyzc));
+            setChip(R.drawable.ui_bg_chip_normal, R.color.ui_accent);
         }
+    }
+
+    /** 结果胶囊：随检测结果切换淡底/描边/文字色 */
+    private void setChip(int bgRes, int colorRes) {
+        if (getContext() == null) {
+            return;
+        }
+        this.tv_test_state.setBackgroundResource(bgRes);
+        this.tv_test_state.setTextColor(ContextCompat.getColor(getContext(), colorRes));
     }
 
     private void setValues() {

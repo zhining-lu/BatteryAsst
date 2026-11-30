@@ -11,6 +11,7 @@ import android.graphics.RectF;
 import android.util.AttributeSet;
 import android.view.View;
 import android.view.animation.LinearInterpolator;
+import com.ifly.battery.R;
 import com.ifly.battery.utils.ScreenUtils;
 
 /* loaded from: classes.dex */
@@ -54,7 +55,7 @@ public class CircleView extends View {
     @Override // android.view.View
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        this.mPaint.setColor(Color.parseColor("#1B88EE"));
+        this.mPaint.setColor(context.getResources().getColor(R.color.ui_accent));
         int i = this.padding;
         float f = this.mWidth;
         canvas.drawArc(new RectF(i, i, f - i, f - i), this.startAngle, 200.0f, false, this.mPaint);

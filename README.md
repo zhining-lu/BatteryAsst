@@ -151,3 +151,25 @@ BatteryAsst-Studio/
 | `程序包 com.chad.library.adapter.base.viewholder 不存在` | BRVAH 用了 2.x | 换 3.0.4 |
 | `找不到符号 DataSupport` | LitePal 用了 3.x | 换 `org.litepal.android:core:2.0.0` |
 | `需要常量表达式` | `switch` 用了 `R.id` | 改 if/else |
+
+---
+
+## 九、UI 设计系统（深色科技风，2026-11-30 重做）
+
+全部页面按一套语义化设计系统重做，**换配色只改 `res/values/ui_colors.xml`**，不要再在布局里写 `#色值`。
+
+| 文件 | 内容 |
+|---|---|
+| `values/ui_colors.xml` | 语义色：背景层级 `ui_bg / ui_surface / ui_surface_2`、线条 `ui_stroke / ui_divider`、文字 `ui_text / ui_text_2 / ui_text_3`、强调 `ui_accent`（薄荷绿）、状态色 `ui_blue`（充电中）/ `ui_warn` / `ui_danger`、图表 `ui_chart_grid / ui_chart_curve` |
+| `values/ui_styles.xml` | 文字层级 `TextAppearance.Ui.*`、卡片 `UiCard`、列表行 `UiRow`（带水波纹）、按钮 `UiButton.Primary / Secondary`、胶囊 `UiChip / UiPill`、底部导航 `UiBottomNav` |
+| `drawable/ui_bg_*.xml` | 卡片、页面渐变、胶囊（中性/正常/充电/警告）、行水波纹、开关 `ui_switch_on/off`、底部弹层 |
+| `drawable/ic_*.xml` | 矢量图标：导航 4 个、设置、返回、帮助、蓝牙连接/未连接、左右箭头、放大 |
+
+约定：
+
+- **状态胶囊**随数据变色：充电中 = 蓝、正常 = 绿、电压异常 = 琥珀（`HomeFragment.setStatusChip`、`CarFragment.setChip`）。
+- 旧的应用颜色（`bt_line_color`、`color_353235`、`green_text` 等）已改到新色板，残留引用它们的旧资源也是同一套色。
+- 主题为 `Theme.MaterialComponents.NoActionBar`；`<Button>` 一律走 `UiButton.*` 样式（MaterialButton 下 `android:background` 无效，见第五节）。
+- 样式文件里引用库属性**不要**带 `app:` 前缀（`<item name="cornerRadius">`），布局里才用 `app:`。
+- 底部导航图标是白色矢量，由 `color/nav_icon_tint` 着色；`MainActivity.setImageSize` 控制尺寸。
+- 新增字符串只有中文默认值（`values/strings.xml`）和英文（`values-en`），其它语言回退到中文。

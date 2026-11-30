@@ -2,8 +2,10 @@ package com.ifly.battery.view;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.Shader;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
@@ -38,6 +40,9 @@ public class VoltCurve extends View {
     private Paint paint1;
     private Paint paint2;
     private Path path;
+    /** 曲线下方的渐隐填充区域 */
+    private final Path fillPath = new Path();
+    private final Paint fillPaint = new Paint(1);
     private int q;
     private boolean r;
     private SimpleDateFormat simpleDateFormat;
@@ -80,22 +85,26 @@ public class VoltCurve extends View {
         this.e = ScreenUtils.dp2px(context, 300.0f);
         Paint paint = new Paint(1);
         this.paint1 = paint;
-        paint.setColor(context.getResources().getColor(R.color.bt_line_color));
+        paint.setColor(context.getResources().getColor(R.color.ui_chart_curve));
         this.paint1.setStyle(Paint.Style.STROKE);
-        this.paint1.setStrokeWidth(5.0f);
+        this.paint1.setStrokeWidth(ScreenUtils.dp2px(context, 2.0f));
+        this.paint1.setStrokeJoin(Paint.Join.ROUND);
+        this.paint1.setStrokeCap(Paint.Cap.ROUND);
         Paint paint2 = new Paint(1);
         this.paint = paint2;
         paint2.setTextAlign(Paint.Align.CENTER);
         this.paint.setTextSize(dp2px);
-        this.paint.setColor(-1);
+        // 刻度文字用次级色，不抢曲线的视觉重心（原来是纯白）
+        this.paint.setColor(context.getResources().getColor(R.color.ui_text_2));
         Paint paint3 = new Paint(1);
         this.paint2 = paint3;
-        paint3.setColor(context.getResources().getColor(R.color.bt_line_color));
+        paint3.setColor(context.getResources().getColor(R.color.ui_accent_40));
         this.paint2.setStyle(Paint.Style.STROKE);
-        this.paint2.setStrokeWidth(3.0f);
+        this.paint2.setStrokeWidth(1.5f);
         Paint paint4 = new Paint(1);
         this.y = paint4;
-        paint4.setColor(context.getResources().getColor(R.color.bt_line_color));
+        paint4.setColor(context.getResources().getColor(R.color.ui_text));
+        paint4.setTextAlign(Paint.Align.LEFT);
         this.y.setTextSize(ScreenUtils.dp2px(context, 12.0f));
         this.path = new Path();
         this.times = new String[this.q];
@@ -150,6 +159,15 @@ public class VoltCurve extends View {
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         b(canvas);
+        // 曲线下方的渐隐填充（薄荷绿 → 透明），先画填充再画线，线才不会被盖住
+        if (!this.fillPath.isEmpty()) {
+            float top = this.j + this.o;
+            float bottom = (this.c - this.k) - this.o;
+            int accent = getContext().getResources().getColor(R.color.ui_chart_curve);
+            this.fillPaint.setShader(new LinearGradient(0.0f, top, 0.0f, bottom,
+                    (accent & 0x00FFFFFF) | 0x59000000, accent & 0x00FFFFFF, Shader.TileMode.CLAMP));
+            canvas.drawPath(this.fillPath, this.fillPaint);
+        }
         if (!this.path.isEmpty()) {
             canvas.drawPath(this.path, this.paint1);
         }
@@ -305,15 +323,32 @@ public class VoltCurve extends View {
         }
 
         this.path.reset();
+        this.fillPath.reset();
         if (list != null && !list.isEmpty()) {
             this.assignIndexByTime(list, windowStart);
+            float firstX = 0.0f;
+            float lastX = 0.0f;
             for (int i2 = 0; i2 < list.size(); i2++) {
+                float x = this.o + (list.get(i2).index * this.n) + this.i;
+                float y = b(list.get(i2).voltage);
                 if (i2 == 0) {
-                    this.path.moveTo(this.o + (list.get(i2).index * this.n) + this.i, b(list.get(i2).voltage));
+                    firstX = x;
+                    this.path.moveTo(x, y);
+                    this.fillPath.moveTo(x, y);
                 } else {
-                    this.path.lineTo(this.o + (list.get(i2).index * this.n) + this.i, b(list.get(i2).voltage));
+                    lastX = x;
+                    this.path.lineTo(x, y);
+                    this.fillPath.lineTo(x, y);
                 }
             }
+            if (list.size() == 1) {
+                lastX = firstX;
+            }
+            // 填充区域：曲线 → 右下角 → 左下角闭合，绘图区底部与 X 轴刻度文字上方对齐
+            float bottom = (this.c - this.k) - this.o;
+            this.fillPath.lineTo(lastX, bottom);
+            this.fillPath.lineTo(firstX, bottom);
+            this.fillPath.close();
         }
         this.v = false;
         postInvalidate();

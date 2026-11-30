@@ -4,9 +4,14 @@ import android.content.Intent;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
 import android.view.View;
 import android.widget.TextView;
 import androidx.core.app.NotificationCompat;
+import androidx.core.content.ContextCompat;
 import com.ifly.battery.R;
 import com.ifly.battery.base.BaseFragment;
 import com.ifly.battery.bean.Record;
@@ -177,8 +182,8 @@ public class HomeFragment extends BaseFragment {
         super.onEventBus(eventMessage);
         if (eventMessage.getCode() == 103) {
             this.vcChart.setList(null, 0L, 0L);
-            this.tvStatus1.setText("");
-            this.tvNumber.setText("0v");
+            setStatusChipNeutral();
+            showVoltage("0");
             this.tvStatus.setText(getResources().getString(R.string.dl) + ":-%");
             this.handler.removeMessages(2);
             this.progress = 0.0f;
@@ -195,22 +200,22 @@ public class HomeFragment extends BaseFragment {
         }
         if (eventMessage.getCode() == 102) {
             String str = (String) eventMessage.getData();
-            this.tvNumber.setText(str + "v");
+            showVoltage(str);
             // 查库都排到数据库线程，结果回来再更新曲线和电量
             this.curveTask.request();
             this.statusTask.request();
             // 下面的充电状态/低压报警判断只用到当前这条电压，不查库
             if (Double.parseDouble(str) > 13.5d) {
-                this.tvStatus1.setText(R.string.cdz);
+                setStatusChip(R.string.cdz, R.drawable.ui_bg_chip_charging, R.color.ui_blue);
                 this.lastTime = 0L;
                 return;
             }
             if (Double.parseDouble(str) <= 13.5d && Double.parseDouble(str) > 11.5d) {
-                this.tvStatus1.setText(R.string.dczc);
+                setStatusChip(R.string.dczc, R.drawable.ui_bg_chip_normal, R.color.ui_accent);
                 this.lastTime = 0L;
                 return;
             }
-            this.tvStatus1.setText(R.string.dyyc);
+            setStatusChip(R.string.dyyc, R.drawable.ui_bg_chip_warn, R.color.ui_warn);
             if (!SpUtils.getSp(getContext()).getBoolean(NotificationCompat.CATEGORY_ALARM, true) || Double.parseDouble(str) >= 11.0d || System.currentTimeMillis() - this.lastTime <= 30000) {
                 return;
             }
@@ -223,5 +228,42 @@ public class HomeFragment extends BaseFragment {
     public void onDestroy() {
         super.onDestroy();
         this.fdVoice.release();
+    }
+
+    /**
+     * 大号电压：数字 52sp，单位 "V" 小一号、弱化颜色。
+     * 原来直接 setText("12.58v")，数字和单位一样大。
+     */
+    private void showVoltage(String value) {
+        if (getContext() == null) {
+            return;
+        }
+        SpannableString text = new SpannableString(value + " V");
+        int unitStart = value.length();
+        int unitEnd = value.length() + 2;
+        text.setSpan(new RelativeSizeSpan(0.38f), unitStart, unitEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        text.setSpan(new ForegroundColorSpan(ContextCompat.getColor(getContext(), R.color.ui_text_2)),
+                unitStart, unitEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        this.tvNumber.setText(text);
+    }
+
+    /** 状态胶囊：文案 + 对应状态的淡底/描边/文字色 */
+    private void setStatusChip(int textRes, int bgRes, int colorRes) {
+        if (getContext() == null) {
+            return;
+        }
+        this.tvStatus1.setText(textRes);
+        this.tvStatus1.setBackgroundResource(bgRes);
+        this.tvStatus1.setTextColor(ContextCompat.getColor(getContext(), colorRes));
+    }
+
+    /** 未连接：状态胶囊回到中性样式，显示"未连接"（原来是空胶囊） */
+    private void setStatusChipNeutral() {
+        if (getContext() == null) {
+            return;
+        }
+        this.tvStatus1.setText(R.string.no_connect);
+        this.tvStatus1.setBackgroundResource(R.drawable.ui_bg_chip_neutral);
+        this.tvStatus1.setTextColor(ContextCompat.getColor(getContext(), R.color.ui_text_2));
     }
 }

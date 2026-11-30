@@ -122,7 +122,7 @@ public class MainActivity extends BaseActivity {
         public void onConnectFail(BleDevice bleDevice, BleException bleException) {
             ToastUtils.showToast(MainActivity.this.getString(R.string.connect_fail));
             MainActivity.this.tvContect.setText(R.string.no_connect);
-            MainActivity.this.iv_left.setImageResource(R.drawable.link_black);
+            MainActivity.this.iv_left.setImageResource(R.drawable.ic_link_off);
             SpUtils.getSp(MainActivity.this).put("MAC", "");
             MainActivity.this.isConnect = false;
             MainActivity.this.handler.sendEmptyMessageDelayed(1, 3000L);
@@ -133,7 +133,7 @@ public class MainActivity extends BaseActivity {
             MainActivity.this.loadingDialog.dismiss();
             ToastUtils.showToast(MainActivity.this.getString(R.string.connect_success));
             MainActivity.this.tvContect.setText(R.string.connect);
-            MainActivity.this.iv_left.setImageResource(R.drawable.link_white);
+            MainActivity.this.iv_left.setImageResource(R.drawable.ic_link_on);
             SpUtils.getSp(MainActivity.this).put("MAC", bleDevice.getMac());
             MainActivity.this.mDevice = bleDevice;
             MainActivity.this.isConnect = true;
@@ -144,7 +144,7 @@ public class MainActivity extends BaseActivity {
         public void onDisConnected(boolean z, BleDevice bleDevice, BluetoothGatt bluetoothGatt, int i) {
             MainActivity.this.loadingDialog.dismiss();
             MainActivity.this.tvContect.setText(R.string.no_connect);
-            MainActivity.this.iv_left.setImageResource(R.drawable.link_black);
+            MainActivity.this.iv_left.setImageResource(R.drawable.ic_link_off);
             SpUtils.getSp(MainActivity.this).put("MAC", "");
             if (z) {
                 MainActivity mainActivity = MainActivity.this;
@@ -272,8 +272,10 @@ public class MainActivity extends BaseActivity {
         });
         BottomNavigationView bottomNavigationView = (BottomNavigationView) findViewById(R.id.bottom_navigation_bar);
         this.mBottomNavigationBar = bottomNavigationView;
-        setImageSize(bottomNavigationView, ScreenUtils.dp2px(this, 45.0f), ScreenUtils.dp2px(this, 45.0f));
-        this.mBottomNavigationBar.setItemIconTintList(null);
+        // 底部导航：矢量图标 24dp，由 nav_icon_tint 着色（选中薄荷绿）
+        setImageSize(bottomNavigationView, ScreenUtils.dp2px(this, 24.0f), ScreenUtils.dp2px(this, 24.0f));
+        this.mBottomNavigationBar.setItemIconTintList(
+                ContextCompat.getColorStateList(this, R.color.nav_icon_tint));
         this.mBottomNavigationBar.setOnNavigationItemSelectedListener(new BottomNavigationView.OnNavigationItemSelectedListener() { // from class: com.ifly.battery.-$$Lambda$MainActivity$3mgtQq7s3dwKHTu4Iok1picMQ_E
             @Override // com.google.android.material.bottomnavigation.BottomNavigationView.OnNavigationItemSelectedListener
             public final boolean onNavigationItemSelected(MenuItem menuItem) {

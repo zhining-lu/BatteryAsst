@@ -12,4 +12,18 @@
     <string name="pickerview_seconds" />
     <string name="pickerview_submit">Confirm</string>
     <string name="pickerview_year" />
+
+    <!-- ===== UI redesign additions ===== -->
+    <string name="nav_home">Home</string>
+    <string name="nav_car">Starter</string>
+    <string name="nav_battery">Battery Test</string>
+    <string name="nav_record">Records</string>
+    <string name="cur_voltage">Voltage</string>
+    <string name="voltage_curve">Voltage Curve</string>
+    <string name="no_records">No records yet</string>
+    <string name="scanning_hint">Searching for Battery Asst devices nearby…</string>
+    <string name="starter_test">Starter Test</string>
+    <string name="test_result">Result</string>
+    <string name="idle_test">Idle Test</string>
+    <string name="level_unknown">Level:--%</string>
 </resources>

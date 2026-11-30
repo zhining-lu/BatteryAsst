@@ -248,5 +248,10 @@ public class RecordFragment extends BaseFragment {
         this.list.clear();
         this.list.addAll(records);
         this.adapter.notifyDataSetChanged();
+        // 空态提示：没有记录时居中显示"暂无检测记录"
+        View empty = this.rootView.findViewById(R.id.tv_empty);
+        if (empty != null) {
+            empty.setVisibility(records.isEmpty() ? View.VISIBLE : View.GONE);
+        }
     });
 }

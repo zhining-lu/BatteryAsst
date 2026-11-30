@@ -169,4 +169,18 @@
     <string name="xhsj">熄火时间:</string>
     <string name="xssj">行驶时间:</string>
     <string name="yjfk">遇见反馈</string>
+
+    <!-- ===== UI 重做新增（深色科技风）：中文默认值；英文见 values-en，其它语言回退到这里 ===== -->
+    <string name="nav_home">首页</string>
+    <string name="nav_car">起动机</string>
+    <string name="nav_battery">电池检测</string>
+    <string name="nav_record">记录</string>
+    <string name="cur_voltage">当前电压</string>
+    <string name="voltage_curve">电压曲线</string>
+    <string name="no_records">暂无检测记录</string>
+    <string name="scanning_hint">正在搜索附近的 Battery Asst 设备…</string>
+    <string name="starter_test">起动机检测</string>
+    <string name="test_result">检测结果</string>
+    <string name="idle_test">怠速测试</string>
+    <string name="level_unknown">电量:--%</string>
 </resources>

@@ -58,6 +58,18 @@ public class SettingActivity extends BaseActivity implements View.OnClickListene
         this.ivPowerAlarmSwitch.setOnClickListener(this);
         this.alarmView.a(7, 7);
         updateLanguage();
+        showVersion();
+    }
+
+    /** 版本行：原来在布局里写死 "V1.0.5"，改为读实际的 versionName */
+    private void showVersion() {
+        TextView version = findViewById(R.id.tv_version);
+        try {
+            String name = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+            version.setText("V" + name);
+        } catch (Exception e) {
+            version.setText("");
+        }
     }
 
     private void updateLanguage() {
@@ -125,30 +137,30 @@ public class SettingActivity extends BaseActivity implements View.OnClickListene
 
     private void switchDaily() {
         if (SpUtils.getSp(this).getBoolean("daily", true)) {
-            this.ivDailyNotifySwitch.setImageResource(R.drawable.btn_on);
+            this.ivDailyNotifySwitch.setImageResource(R.drawable.ui_switch_on);
             findViewById(R.id.cl_daily_notify_frequency).setVisibility(0);
         } else {
-            this.ivDailyNotifySwitch.setImageResource(R.drawable.btn_off);
+            this.ivDailyNotifySwitch.setImageResource(R.drawable.ui_switch_off);
             findViewById(R.id.cl_daily_notify_frequency).setVisibility(8);
         }
     }
 
     private void switchAlarm() {
         if (SpUtils.getSp(this).getBoolean(NotificationCompat.CATEGORY_ALARM, true)) {
-            this.ivPowerAlarmSwitch.setImageResource(R.drawable.btn_on);
+            this.ivPowerAlarmSwitch.setImageResource(R.drawable.ui_switch_on);
             findViewById(R.id.cl_power_alarm).setVisibility(0);
         } else {
-            this.ivPowerAlarmSwitch.setImageResource(R.drawable.btn_off);
+            this.ivPowerAlarmSwitch.setImageResource(R.drawable.ui_switch_off);
             findViewById(R.id.cl_power_alarm).setVisibility(8);
         }
     }
 
     private void switchNotify() {
         if (SpUtils.getSp(this).getBoolean("NOTIFY", true)) {
-            this.ivNotifySwitch.setImageResource(R.drawable.btn_on);
+            this.ivNotifySwitch.setImageResource(R.drawable.ui_switch_on);
             findViewById(R.id.cl_abnormal_notify_frequency).setVisibility(0);
         } else {
-            this.ivNotifySwitch.setImageResource(R.drawable.btn_off);
+            this.ivNotifySwitch.setImageResource(R.drawable.ui_switch_off);
             findViewById(R.id.cl_abnormal_notify_frequency).setVisibility(8);
         }
     }
