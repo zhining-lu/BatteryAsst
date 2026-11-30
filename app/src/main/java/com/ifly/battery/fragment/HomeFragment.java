@@ -178,25 +178,34 @@ public class HomeFragment extends BaseFragment {
             }
         }
         List find2 = DataSupport.where("time > ?", j2 + "").find(VoltPoint.class);
-        int i2 = 0;
+        if (find2.isEmpty()) {
+            // 最近 5 秒没有数据（刚打开 / 刚断线）。原包这里会 get(-1) 抛 IndexOutOfBounds，
+            // 被 EventBus 吞掉后只是白刷一条错误日志，直接返回即可。
+            return;
+        }
         boolean z = true;
-        while (true) {
-            if (i2 >= find2.size()) {
+        // 逻辑按原包 smali 还原：从最旧的点往后找「异常段」（13.0~14.0V 之外），
+        // 一旦回到正常区间就落一条记录并结束；遍历完都没回到正常区间则不记录。
+        //
+        // 之前 jadx 把两处 break 丢了，写成 while(true)，只有异常段分支才 i2++，
+        // 只要最近 5 秒里有一条电压落在 (13.0, 14.0) 区间内，主线程就在这里空转：
+        // 界面卡死、电压不刷新（setText 已调用但永远到不了绘制），表现为"打开就卡住"。
+        for (int i2 = 0; i2 < find2.size(); i2++) {
+            float voltage = ((VoltPoint) find2.get(i2)).voltage;
+            if (voltage > 13.0f && voltage < 14.0f) {
+                if (!z && this.startTime != -1) {
+                    Record record = new Record();
+                    record.setStartTime(this.startTime);
+                    record.setEndTime(System.currentTimeMillis());
+                    record.save();
+                    this.startTime = -1L;
+                }
                 break;
             }
-            if (((VoltPoint) find2.get(i2)).voltage <= 13.0f || ((VoltPoint) find2.get(i2)).voltage >= 14.0f) {
-                if (this.startTime == -1) {
-                    this.startTime = System.currentTimeMillis();
-                }
-                i2++;
-                z = false;
-            } else if (z && this.startTime != -1) {
-                Record record = new Record();
-                record.setStartTime(this.startTime);
-                record.setEndTime(System.currentTimeMillis());
-                record.save();
-                this.startTime = -1L;
+            if (this.startTime == -1) {
+                this.startTime = System.currentTimeMillis();
             }
+            z = false;
         }
         float f3 = ((VoltPoint) find2.get(find2.size() - 1)).voltage;
         if (f3 > 12.5d) {
