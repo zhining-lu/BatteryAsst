@@ -52,7 +52,20 @@
             style="@style/UiButton.Secondary"
             android:layout_width="0dp"
             android:layout_weight="1"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
             android:text="模拟数据" />
+
+        <Button
+            android:id="@id/btn_clear"
+            style="@style/UiButton.Secondary"
+            android:layout_width="0dp"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:text="@string/clear_data"
+            android:textColor="@color/ui_danger" />
 
         <Button
             android:id="@id/btn_export"
@@ -60,6 +73,8 @@
             android:layout_width="0dp"
             android:layout_marginStart="10dp"
             android:layout_weight="1.5"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
             android:text="导出全部数据" />
     </LinearLayout>
 </LinearLayout>

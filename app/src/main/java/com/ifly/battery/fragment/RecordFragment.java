@@ -12,6 +12,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.Toast;
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.FragmentActivity;
@@ -25,8 +26,10 @@ import com.ifly.battery.R;
 import com.ifly.battery.adapter.RecordAdapter;
 import com.ifly.battery.base.BaseFragment;
 import com.ifly.battery.bean.Record;
+import com.ifly.battery.bean.VoltPoint;
 import com.ifly.battery.ui.HistoryActivity;
 import com.ifly.battery.utils.CsvExporter;
+import com.ifly.battery.utils.DbExecutor;
 import com.ifly.battery.utils.DbTask;
 import com.ifly.battery.utils.ThreadPoolUtils;
 import com.ifly.battery.utils.TimeUtils;
@@ -146,8 +149,48 @@ public class RecordFragment extends BaseFragment {
         }
     }
 
-    /** 长按记录条目：打开该小时的历史曲线 */
-    public class ViewCurve implements OnItemLongClickListener {
+    /** 底部「清理数据」：先确认，确认后后台清空电压明细 + 检测记录，再刷新列表 */
+    public class ClearClick implements View.OnClickListener {
+        @Override // android.view.View.OnClickListener
+        public void onClick(View view) {
+            FragmentActivity activity = RecordFragment.this.getActivity();
+            if (activity == null || activity.isFinishing()) {
+                return;
+            }
+            new AlertDialog.Builder(activity)
+                    .setTitle(R.string.clear_data)
+                    .setMessage(R.string.clear_data_confirm)
+                    .setNegativeButton(R.string.cancel, null)
+                    .setPositiveButton(R.string.confirm, (dialog, which) -> clearData())
+                    .show();
+        }
+    }
+
+    /**
+     * 清空 VoltPoint（电压明细）和 Record（检测记录会话）。
+     * 只清 VoltPoint 会留下指向空数据的空记录，所以两张表一起删；
+     * 一次可能删几十万行，必须排到数据库串行线程，删完回主线程重查列表。
+     */
+    private void clearData() {
+        FragmentActivity activity = getActivity();
+        if (activity == null) {
+            return;
+        }
+        String doneMsg = activity.getString(R.string.clear_data_done);
+        DbExecutor.execute(() -> {
+            DataSupport.deleteAll(VoltPoint.class);
+            DataSupport.deleteAll(Record.class);
+            DbExecutor.post(() -> {
+                if (!isAdded()) {
+                    return;
+                }
+                Toast.makeText(activity, doneMsg, Toast.LENGTH_SHORT).show();
+                loadData();
+            });
+        });
+    }
+
+    /** 长按记录条目：打开该小时的历史曲线 */    public class ViewCurve implements OnItemLongClickListener {
         public ViewCurve() {
         }
 
@@ -208,6 +251,11 @@ public class RecordFragment extends BaseFragment {
         View simButton = this.rootView.findViewById(R.id.btn_sim);
         if (simButton != null) {
             simButton.setOnClickListener(new SimClick());
+        }
+        // 「清理数据」按钮 -> 确认后清空全部检测数据
+        View clearButton = this.rootView.findViewById(R.id.btn_clear);
+        if (clearButton != null) {
+            clearButton.setOnClickListener(new ClearClick());
         }
 
         loadData();
