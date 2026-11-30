@@ -2,6 +2,10 @@ plugins {
     id 'com.android.application'
 }
 
+// 版本号只在这里维护一处：defaultConfig 与 APK 产物命名都引用它
+def appVersionCode = 11
+def appVersionName = "1.07-p7"
+
 android {
     namespace 'com.ifly.battery'
     compileSdk 37
@@ -11,8 +15,8 @@ android {
         applicationId "com.ifly.battery"
         minSdk 21
         targetSdk 32
-        versionCode 11
-        versionName "1.07-p7"
+        versionCode appVersionCode
+        versionName appVersionName
     }
 
     buildTypes {
@@ -35,6 +39,20 @@ android {
     packaging {
         resources {
             excludes += ['META-INF/*.kotlin_module', 'META-INF/DEPENDENCIES', 'META-INF/LICENSE*']
+        }
+    }
+}
+
+/*
+ * 产物命名：默认是 app-debug.apk / app-release.apk，多版本并存时完全分不清。
+ * 改成 BatteryAsst-v<versionName>-<buildType>.apk，例如 BatteryAsst-v1.07-p7-debug.apk。
+ * AGP 9 已移除老的 applicationVariants API，这里用 androidComponents（新 Variant API）。
+ */
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        variant.outputs.each { output ->
+            def buildType = variant.buildType != null ? variant.buildType : "unknown"
+            output.outputFileName.set("BatteryAsst-v${appVersionName}-${buildType}.apk")
         }
     }
 }

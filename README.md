@@ -14,9 +14,12 @@
 
 ```bash
 cd BatteryAsst-Studio
-./gradlew assembleDebug          # 产物 app/build/outputs/apk/debug/app-debug.apk
+./gradlew assembleDebug          # 产物 app/build/outputs/apk/debug/BatteryAsst-v1.07-p7-debug.apk
 ./gradlew installDebug           # 直接装到已连接设备
 ```
+
+产物命名规则：`BatteryAsst-v<versionName>-<buildType>.apk`（release 同理输出 `BatteryAsst-v1.07-p7-release.apk`）。
+版本号在 `app/build.gradle` 顶部的 `appVersionCode` / `appVersionName` 一处维护，改完 `defaultConfig` 与 APK 文件名同步生效。
 
 ---
 
