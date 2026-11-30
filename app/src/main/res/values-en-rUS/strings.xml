@@ -83,4 +83,9 @@ The output voltage of the engine is too high. Since most car engines use built-i
     <string name="clear_data_confirm">Delete all test data? This cannot be undone.</string>
     <string name="clear_data_done">Data cleared</string>
     <string name="confirm">OK</string>
+    <string name="sim_data">Simulate</string>
+    <string name="sim_stop">Stop</string>
+    <string name="export_all">Export all</string>
+    <string name="exporting">Exporting…</string>
+    <string name="btn_clear">Clear data</string>
 </resources>

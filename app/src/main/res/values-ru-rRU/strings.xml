@@ -73,4 +73,9 @@
     <string name="clear_data_confirm">Действительно удалить все данные измерений? Это действие необратимо.</string>
     <string name="clear_data_done">Данные очищены</string>
     <string name="confirm">ОК</string>
+    <string name="sim_data">Симуляция</string>
+    <string name="sim_stop">Стоп</string>
+    <string name="export_all">Экспорт</string>
+    <string name="exporting">Экспорт…</string>
+    <string name="btn_clear">Очистить</string>
 </resources>

@@ -73,4 +73,9 @@
     <string name="clear_data_confirm">Alle Messdaten löschen? Dieser Vorgang kann nicht rückgängig gemacht werden.</string>
     <string name="clear_data_done">Daten gelöscht</string>
     <string name="confirm">OK</string>
+    <string name="sim_data">Simulieren</string>
+    <string name="sim_stop">Stopp</string>
+    <string name="export_all">Alle exportieren</string>
+    <string name="exporting">Export läuft…</string>
+    <string name="btn_clear">Löschen</string>
 </resources>

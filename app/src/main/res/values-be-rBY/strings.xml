@@ -84,4 +84,9 @@
     <string name="clear_data_confirm">Выдаліць усе даныя вымярэння? Гэта дзеянне нельга адмяніць.</string>
     <string name="clear_data_done">Даныя ачышчаны</string>
     <string name="confirm">OK</string>
+    <string name="sim_data">Сімуляцыя</string>
+    <string name="sim_stop">Стоп</string>
+    <string name="export_all">Экспарт</string>
+    <string name="exporting">Экспарт…</string>
+    <string name="btn_clear">Ачысціць</string>
 </resources>

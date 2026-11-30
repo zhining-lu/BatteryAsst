@@ -84,4 +84,9 @@ Napięcie wyjściowe silnika jest zbyt wysokie.Ponieważ większość silników 
     <string name="clear_data_confirm">Czy na pewno wyczyścić wszystkie dane pomiarów? Tej operacji nie można cofnąć.</string>
     <string name="clear_data_done">Dane wyczyszczone</string>
     <string name="confirm">OK</string>
+    <string name="sim_data">Symuluj</string>
+    <string name="sim_stop">Stop</string>
+    <string name="export_all">Eksportuj</string>
+    <string name="exporting">Eksportowanie…</string>
+    <string name="btn_clear">Wyczyść</string>
 </resources>

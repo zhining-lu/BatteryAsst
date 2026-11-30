@@ -84,4 +84,9 @@ La tensione di uscita del motore è troppo alta. Poiché la maggior parte dei mo
     <string name="clear_data_confirm">Eliminare tutti i dati di rilevamento? L\'operazione non può essere annullata.</string>
     <string name="clear_data_done">Dati cancellati</string>
     <string name="confirm">OK</string>
+    <string name="sim_data">Simula</string>
+    <string name="sim_stop">Ferma</string>
+    <string name="export_all">Esporta tutto</string>
+    <string name="exporting">Esportazione…</string>
+    <string name="btn_clear">Elimina</string>
 </resources>

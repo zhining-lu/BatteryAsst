@@ -84,4 +84,9 @@ La tension de sortie du moteur est trop élevée. Étant donné que la plupart d
     <string name="clear_data_confirm">Supprimer toutes les données de détection ? Cette action est irréversible.</string>
     <string name="clear_data_done">Données effacées</string>
     <string name="confirm">OK</string>
+    <string name="sim_data">Simuler</string>
+    <string name="sim_stop">Arrêter</string>
+    <string name="export_all">Tout exporter</string>
+    <string name="exporting">Export…</string>
+    <string name="btn_clear">Effacer</string>
 </resources>

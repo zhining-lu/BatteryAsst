@@ -43,8 +43,6 @@ import org.litepal.crud.DataSupport;
 /* loaded from: classes.dex */
 public class RecordFragment extends BaseFragment {
     private static final int REQ_WRITE_STORAGE = 10001;
-    private static final String BTN_EXPORT = "导出全部数据";
-    private static final String BTN_SIM = "模拟数据";
     private RecordAdapter adapter;
     private List<Record> list = new ArrayList();
     RecyclerView mRecyclerView;
@@ -55,8 +53,10 @@ public class RecordFragment extends BaseFragment {
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
             Button button = (Button) view;
+            // 文案全走资源，按钮状态（导出中/导出）也要跟着系统语言走
+            String restoreText = view.getContext().getString(R.string.export_all);
             button.setEnabled(false);
-            button.setText("正在导出全部数据…");
+            button.setText(R.string.exporting);
 
             // Android 9 及以下写公共下载目录需要存储权限
             if (Build.VERSION.SDK_INT < 29
@@ -67,13 +67,13 @@ public class RecordFragment extends BaseFragment {
                     ActivityCompat.requestPermissions(activity,
                             new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQ_WRITE_STORAGE);
                     button.setEnabled(true);
-                    button.setText(BTN_EXPORT);
+                    button.setText(restoreText);
                     Toast.makeText(view.getContext(),
                             "需要存储权限才能写入下载目录，允许后再点一次导出", Toast.LENGTH_LONG).show();
                     return;
                 }
             }
-            ThreadPoolUtils.execute(new ExportJob(view.getContext(), button));
+            ThreadPoolUtils.execute(new ExportJob(view.getContext(), button, restoreText));
         }
     }
 
@@ -81,10 +81,12 @@ public class RecordFragment extends BaseFragment {
     public class ExportJob implements Runnable {
         private final Button btn;
         private final Context ctx;
+        private final String restoreText;
 
-        ExportJob(Context context, Button button) {
+        ExportJob(Context context, Button button, String restoreText) {
             this.ctx = context;
             this.btn = button;
+            this.restoreText = restoreText;
         }
 
         @Override // java.lang.Runnable
@@ -98,7 +100,7 @@ public class RecordFragment extends BaseFragment {
                 Log.e("CsvExportJob", Log.getStackTraceString(t));
                 path = null;
             }
-            new Handler(Looper.getMainLooper()).post(new ExportDone(this.btn, path));
+            new Handler(Looper.getMainLooper()).post(new ExportDone(this.btn, path, this.restoreText));
         }
     }
 
@@ -106,16 +108,18 @@ public class RecordFragment extends BaseFragment {
     public class ExportDone implements Runnable {
         private final Button btn;
         private final String path;
+        private final String restoreText;
 
-        ExportDone(Button button, String path) {
+        ExportDone(Button button, String path, String restoreText) {
             this.btn = button;
             this.path = path;
+            this.restoreText = restoreText;
         }
 
         @Override // java.lang.Runnable
         public void run() {
             this.btn.setEnabled(true);
-            this.btn.setText(BTN_EXPORT);
+            this.btn.setText(this.restoreText);
             String msg = this.path != null
                     ? "已导出：" + this.path
                     : "导出失败：数据库里没有电压数据";
@@ -135,10 +139,10 @@ public class RecordFragment extends BaseFragment {
             Button button = (Button) view;
             String msg;
             if (result == 1) {
-                button.setText(BTN_SIM);
+                button.setText(R.string.sim_data);
                 msg = "已关闭模拟数据";
             } else if (result == 2) {
-                button.setText("关闭模拟");
+                button.setText(R.string.sim_stop);
                 msg = "正在使用模拟数据：每 0.6 秒生成一条 5~14V 随机电压";
             } else if (result == 3) {
                 msg = "设备已连接，无需模拟数据";

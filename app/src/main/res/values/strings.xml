@@ -50,6 +50,10 @@
     <string name="clear_data">清理数据</string>
     <string name="clear_data_confirm">确定要清理所有检测数据吗？清理后不可恢复。</string>
     <string name="clear_data_done">数据清理完成</string>
+    <string name="export_all">导出全部数据</string>
+    <string name="exporting">正在导出全部数据…</string>
+    <string name="sim_data">模拟数据</string>
+    <string name="sim_stop">关闭模拟</string>
     <string name="clear_text_end_icon_content_description">Clear text</string>
     <string name="connect">连接成功</string>
     <string name="connect_fail">连接失败</string>
@@ -187,4 +191,5 @@
     <string name="test_result">检测结果</string>
     <string name="idle_test">怠速测试</string>
     <string name="level_unknown">电量:--%</string>
+    <string name="btn_clear">清理数据</string>
 </resources>

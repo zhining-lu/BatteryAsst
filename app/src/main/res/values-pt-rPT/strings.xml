@@ -113,4 +113,9 @@ A tensão de saída do motor é muito alta. Como a maioria dos motores dos carro
     <string name="clear_data_confirm">Excluir todos os dados de detecção? Esta ação não pode ser desfeita.</string>
     <string name="clear_data_done">Dados limpos</string>
     <string name="confirm">OK</string>
+    <string name="sim_data">Simular</string>
+    <string name="sim_stop">Parar</string>
+    <string name="export_all">Exportar tudo</string>
+    <string name="exporting">A exportar…</string>
+    <string name="btn_clear">Limpar</string>
 </resources>
