@@ -4,6 +4,7 @@ import android.content.Context;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
@@ -59,6 +60,10 @@ public abstract class BaseActivity extends AppCompatActivity {
     @Override // androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, androidx.activity.ComponentActivity, androidx.core.app.ComponentActivity, android.app.Activity
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
+        // 屏幕常亮：测量时要一直盯着电压/曲线，别因为超时锁屏。
+        // FLAG_KEEP_SCREEN_ON 只作用于当前窗口，Activity 退到后台/被销毁时系统自动失效，
+        // 不需要 WAKE_LOCK 权限，也不会在后台偷偷耗电。
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         this.mConetxt = this;
         initSavedInstanceState(bundle);
         int layoutId = getLayoutId();
